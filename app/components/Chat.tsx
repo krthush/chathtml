@@ -25,6 +25,7 @@ import {
   Check,
   Paperclip,
   Loader2,
+  Globe,
 } from 'lucide-react';
 import { DEFAULT_MODEL, MODEL_OPTIONS, type ModelKey } from '@/app/lib/models';
 
@@ -49,12 +50,45 @@ interface TemplateAttachment {
   content: string;
 }
 
+interface LinkedPageSummary {
+  url: string;
+  title: string;
+  kind: 'google-doc' | 'webpage';
+  content: string;
+  description?: string;
+  brandHints?: {
+    themeColor?: string;
+    ogImage?: string;
+    fonts?: string[];
+    colors?: string[];
+  };
+}
+
+interface FailedUrlRef {
+  url: string;
+  reason: string;
+}
+
+interface UrlAttachment {
+  id: string;
+  url: string;
+  title: string;
+  kind: 'google-doc' | 'webpage';
+  content: string;
+  description?: string;
+  brandHints?: LinkedPageSummary['brandHints'];
+  linkedPages: LinkedPageSummary[];
+  failedLinkedPages: FailedUrlRef[];
+}
+
 interface ExtendedMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
   images?: ImageAttachment[];
   attachments?: TextAttachment[];
   templates?: TemplateAttachment[];
+  links?: UrlAttachment[];
+  failedLinks?: FailedUrlRef[];
 }
 
 interface CustomTemplate {
@@ -197,16 +231,95 @@ function getMentionMatch(text: string, cursorPos: number): { start: number; quer
   return { start, query };
 }
 
+function extractUrlsFromText(text: string): string[] {
+  const matches = text.match(/https?:\/\/[^\s<>()[\]"']+/gi) || [];
+  const urls: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of matches) {
+    const cleaned = raw.replace(/[),.;:!?\]>'"]+$/, '');
+    try {
+      const normalized = new URL(cleaned).toString();
+      if (!seen.has(normalized)) {
+        seen.add(normalized);
+        urls.push(normalized);
+      }
+    } catch {
+      // ignore invalid URLs
+    }
+  }
+  return urls;
+}
+
+function isStandaloneUrl(text: string): string | null {
+  const trimmed = text.trim();
+  if (!/^https?:\/\/\S+$/i.test(trimmed)) return null;
+  try {
+    return new URL(trimmed).toString();
+  } catch {
+    return null;
+  }
+}
+
+function formatUrlAttachmentPreview(link: UrlAttachment): string {
+  const lines: string[] = [];
+  lines.push(`Source: ${link.url}`);
+  if (link.description) lines.push(`Description: ${link.description}`);
+  if (link.brandHints) {
+    const cues: string[] = [];
+    if (link.brandHints.themeColor) cues.push(`theme-color: ${link.brandHints.themeColor}`);
+    if (link.brandHints.fonts?.length) cues.push(`fonts: ${link.brandHints.fonts.join(', ')}`);
+    if (link.brandHints.colors?.length) cues.push(`palette: ${link.brandHints.colors.join(', ')}`);
+    if (link.brandHints.ogImage) cues.push(`og:image: ${link.brandHints.ogImage}`);
+    if (cues.length) lines.push(`Visual cues: ${cues.join(' | ')}`);
+  }
+  lines.push('', link.content);
+
+  if (link.linkedPages.length > 0) {
+    for (const sub of link.linkedPages) {
+      lines.push(
+        '',
+        '==================================================',
+        `Linked ${sub.kind === 'google-doc' ? 'Google Doc' : 'Webpage'}: ${sub.title}`,
+        `URL: ${sub.url}`
+      );
+      if (sub.description) lines.push(`Description: ${sub.description}`);
+      if (sub.brandHints) {
+        const cues: string[] = [];
+        if (sub.brandHints.themeColor) cues.push(`theme-color: ${sub.brandHints.themeColor}`);
+        if (sub.brandHints.fonts?.length) cues.push(`fonts: ${sub.brandHints.fonts.join(', ')}`);
+        if (sub.brandHints.colors?.length) cues.push(`palette: ${sub.brandHints.colors.join(', ')}`);
+        if (sub.brandHints.ogImage) cues.push(`og:image: ${sub.brandHints.ogImage}`);
+        if (cues.length) lines.push(`Visual cues: ${cues.join(' | ')}`);
+      }
+      lines.push('', sub.content);
+    }
+  }
+
+  if (link.failedLinkedPages.length > 0) {
+    lines.push(
+      '',
+      '==================================================',
+      'Unreadable linked page(s) — take screenshots & paste in chat (Ctrl+V):',
+      ...link.failedLinkedPages.map((f) => `- ${f.url} (${f.reason})`)
+    );
+  }
+
+  return lines.join('\n');
+}
+
 export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ExtendedMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isUploadingImages, setIsUploadingImages] = useState(false);
   const [uploadingCount, setUploadingCount] = useState(0);
+  const [fetchingLinksCount, setFetchingLinksCount] = useState(0);
   const [loadingTemplateId, setLoadingTemplateId] = useState<string | null>(null);
   const [hasAssistantStarted, setHasAssistantStarted] = useState(false);
-  const [streamState, setStreamState] = useState<'thinking' | 'streaming' | null>(null);
+  const [streamState, setStreamState] = useState<'reading' | 'thinking' | 'streaming' | null>(null);
   const [chatError, setChatError] = useState<string | null>(null);
+  const [linkNotice, setLinkNotice] = useState<string | null>(null);
+  const [draftFailedLinks, setDraftFailedLinks] = useState<FailedUrlRef[]>([]);
   const [modalPreview, setModalPreview] = useState<ModalPreview | null>(null);
   const [lightboxImage, setLightboxImage] = useState<ImageAttachment | null>(null);
   const [copiedModal, setCopiedModal] = useState(false);
@@ -215,6 +328,7 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   const [uploadedImages, setUploadedImages] = useState<ImageAttachment[]>([]);
   const [pastedAttachments, setPastedAttachments] = useState<TextAttachment[]>([]);
   const [referencedTemplates, setReferencedTemplates] = useState<TemplateAttachment[]>([]);
+  const [fetchedLinks, setFetchedLinks] = useState<UrlAttachment[]>([]);
   const [isDragOver, setIsDragOver] = useState(false);
 
   // Menus & popovers
@@ -226,6 +340,8 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   const [selectedModel, setSelectedModel] = useState<ModelKey>(DEFAULT_MODEL);
   const [showModelDropdown, setShowModelDropdown] = useState(false);
   const [showTemplatePicker, setShowTemplatePicker] = useState(false);
+  const [showLinkInput, setShowLinkInput] = useState(false);
+  const [linkInputValue, setLinkInputValue] = useState('');
   const [templatePickerQuery, setTemplatePickerQuery] = useState('');
   const [mentionRange, setMentionRange] = useState<{ start: number; end: number } | null>(null);
   const [pickerHighlightIndex, setPickerHighlightIndex] = useState(0);
@@ -240,6 +356,8 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   const templateDropdownRef = useRef<HTMLDivElement>(null);
   const modelDropdownRef = useRef<HTMLDivElement>(null);
   const templatePickerRef = useRef<HTMLDivElement>(null);
+  const linkPopoverRef = useRef<HTMLDivElement>(null);
+  const dismissedUrlsRef = useRef<Set<string>>(new Set());
   const abortControllerRef = useRef<AbortController | null>(null);
   const pendingAssistantDeltaRef = useRef<string>('');
   const flushRafRef = useRef<number | null>(null);
@@ -506,7 +624,81 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     }
   };
 
-  // Paste handler: clipboard images + large text -> mini attachments
+  // Fetch a public Google Doc or webpage (plus outbound links inside it)
+  const fetchUrlAttachment = useCallback(async (rawUrl: string): Promise<UrlAttachment> => {
+    const response = await fetch('/api/fetch-url', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: rawUrl, followLinks: true }),
+    });
+
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !data?.result) {
+      throw new Error(data?.error || 'Failed to read link.');
+    }
+
+    const r = data.result;
+    return {
+      id: `url-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      url: r.url,
+      title: r.title,
+      kind: r.kind,
+      content: r.content,
+      description: r.description,
+      brandHints: r.brandHints,
+      linkedPages: Array.isArray(r.linkedPages) ? r.linkedPages : [],
+      failedLinkedPages: Array.isArray(r.failedLinkedPages) ? r.failedLinkedPages : [],
+    };
+  }, []);
+
+  const formatUnreadableLinksTip = useCallback((failed: FailedUrlRef[]): string => {
+    const urls = failed.map((f) => f.url).join(', ');
+    return `Couldn't read ${urls} automatically — take a few screenshots of the page and paste them here (Ctrl+V), and we can continue working!`;
+  }, []);
+
+  const attachUrlToDraft = useCallback(
+    async (rawUrl: string) => {
+      let normalized: string;
+      try {
+        normalized = new URL(rawUrl.trim()).toString();
+      } catch {
+        setChatError('Please enter a valid http(s) URL.');
+        return;
+      }
+
+      if (fetchedLinks.some((l) => l.url === normalized)) {
+        return;
+      }
+
+      dismissedUrlsRef.current.delete(normalized);
+      setChatError(null);
+      setFetchingLinksCount((prev) => prev + 1);
+
+      try {
+        const attachment = await fetchUrlAttachment(normalized);
+        setFetchedLinks((prev) => {
+          if (prev.some((l) => l.url === attachment.url)) return prev;
+          return [...prev, attachment];
+        });
+        if (attachment.failedLinkedPages.length > 0) {
+          setLinkNotice(formatUnreadableLinksTip(attachment.failedLinkedPages));
+        }
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : 'Could not read link.';
+        console.error('Error fetching link:', error);
+        const failedRef: FailedUrlRef = { url: normalized, reason };
+        setDraftFailedLinks((prev) =>
+          prev.some((f) => f.url === normalized) ? prev : [...prev, failedRef]
+        );
+        setLinkNotice(formatUnreadableLinksTip([failedRef]));
+      } finally {
+        setFetchingLinksCount((prev) => Math.max(0, prev - 1));
+      }
+    },
+    [fetchUrlAttachment, fetchedLinks, formatUnreadableLinksTip]
+  );
+
+  // Paste handler: clipboard images, standalone URLs, + large text -> mini attachments
   const handleComposerPaste = async (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
     const clipboardData = e.clipboardData;
     if (!clipboardData) return;
@@ -535,9 +727,16 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
       return;
     }
 
-    // 2. Check for large pasted text -> turn into a compact attachment chip
+    // 2. Check for standalone URL or large pasted text
     const plainText = clipboardData.getData('text/plain');
     if (plainText) {
+      const singleUrl = isStandaloneUrl(plainText);
+      if (singleUrl) {
+        e.preventDefault();
+        await attachUrlToDraft(singleUrl);
+        return;
+      }
+
       const lineCount = plainText.split(/\r?\n/).length;
       if (
         plainText.length >= LARGE_PASTE_CHAR_THRESHOLD ||
@@ -546,6 +745,16 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
         e.preventDefault();
         const attachment = createTextAttachment(plainText);
         setPastedAttachments((prev) => [...prev, attachment]);
+        return;
+      }
+
+      // Short text that includes URLs (e.g., "Use https://docs.google.com/... for copy"):
+      // let it paste normally and auto-read the URLs into attachment chips.
+      const embeddedUrls = extractUrlsFromText(plainText);
+      if (embeddedUrls.length > 0) {
+        embeddedUrls.slice(0, 3).forEach((u) => {
+          void attachUrlToDraft(u);
+        });
       }
     }
   };
@@ -591,6 +800,11 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
 
   const removeReferencedTemplate = (id: string) => {
     setReferencedTemplates((prev) => prev.filter((tpl) => tpl.id !== id));
+  };
+
+  const removeFetchedLink = (id: string, url: string) => {
+    dismissedUrlsRef.current.add(url);
+    setFetchedLinks((prev) => prev.filter((link) => link.id !== id));
   };
 
   // Fetch template HTML content (cached)
@@ -808,16 +1022,19 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
         setShowTemplatePicker(false);
         setMentionRange(null);
       }
+      if (linkPopoverRef.current && !linkPopoverRef.current.contains(target)) {
+        setShowLinkInput(false);
+      }
     };
 
-    if (showTemplates || showModelDropdown || showTemplatePicker) {
+    if (showTemplates || showModelDropdown || showTemplatePicker || showLinkInput) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [showTemplates, showModelDropdown, showTemplatePicker]);
+  }, [showTemplates, showModelDropdown, showTemplatePicker, showLinkInput]);
 
   // Undo changes from an assistant message
   const handleUndo = useCallback(
@@ -843,6 +1060,8 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     messages.forEach((_, idx) => clearCodeSnapshot(idx));
     setMessages([]);
     setChatError(null);
+    setLinkNotice(null);
+    setDraftFailedLinks([]);
   };
 
   // Textarea input change + @mention trigger detection
@@ -867,11 +1086,13 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   const canSend =
     !isLoading &&
     !isUploadingImages &&
+    fetchingLinksCount === 0 &&
     !loadingTemplateId &&
     (input.trim().length > 0 ||
       uploadedImages.length > 0 ||
       pastedAttachments.length > 0 ||
-      referencedTemplates.length > 0);
+      referencedTemplates.length > 0 ||
+      fetchedLinks.length > 0);
 
   const handleSend = async () => {
     if (!canSend) return;
@@ -880,22 +1101,66 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     const userImages = [...uploadedImages];
     const userAttachments = [...pastedAttachments];
     const userTemplates = [...referencedTemplates];
+    const userLinks = [...fetchedLinks];
+    const userFailedLinks: FailedUrlRef[] = [...draftFailedLinks];
+    const dismissedUrls = new Set(dismissedUrlsRef.current);
 
     setInput('');
     setUploadedImages([]);
     setPastedAttachments([]);
     setReferencedTemplates([]);
+    setFetchedLinks([]);
+    setDraftFailedLinks([]);
+    setLinkNotice(null);
+    dismissedUrlsRef.current.clear();
     setShowTemplatePicker(false);
+    setShowLinkInput(false);
     setMentionRange(null);
     setChatError(null);
     setIsLoading(true);
     setHasAssistantStarted(false);
-    setStreamState('thinking');
 
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
       textareaRef.current.style.overflowY = 'hidden';
     }
+
+    // Automatically read any unattached public URLs typed in the message
+    const urlsToAutoFetch = extractUrlsFromText(userInput)
+      .filter(
+        (u) =>
+          !userLinks.some((existing) => existing.url === u) &&
+          !userFailedLinks.some((existing) => existing.url === u) &&
+          !dismissedUrls.has(u)
+      )
+      .slice(0, 3);
+
+    if (urlsToAutoFetch.length > 0) {
+      setStreamState('reading');
+      const fetchedResults = await Promise.allSettled(
+        urlsToAutoFetch.map((u) => fetchUrlAttachment(u))
+      );
+      fetchedResults.forEach((r, idx) => {
+        if (r.status === 'fulfilled') {
+          userLinks.push(r.value);
+        } else {
+          userFailedLinks.push({
+            url: urlsToAutoFetch[idx],
+            reason: r.reason instanceof Error ? r.reason.message : 'Could not read link.',
+          });
+        }
+      });
+    }
+
+    const allUnreadableLinks: FailedUrlRef[] = [
+      ...userFailedLinks,
+      ...userLinks.flatMap((l) => l.failedLinkedPages),
+    ];
+    if (allUnreadableLinks.length > 0) {
+      setLinkNotice(formatUnreadableLinksTip(allUnreadableLinks));
+    }
+
+    setStreamState('thinking');
 
     const userMessage: ExtendedMessage = {
       role: 'user',
@@ -903,6 +1168,8 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
       images: userImages.length > 0 ? userImages : undefined,
       attachments: userAttachments.length > 0 ? userAttachments : undefined,
       templates: userTemplates.length > 0 ? userTemplates : undefined,
+      links: userLinks.length > 0 ? userLinks : undefined,
+      failedLinks: userFailedLinks.length > 0 ? userFailedLinks : undefined,
     };
 
     const nextMessages = [...messages, userMessage];
@@ -1087,7 +1354,9 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     uploadedImages.length > 0 ||
     pastedAttachments.length > 0 ||
     referencedTemplates.length > 0 ||
+    fetchedLinks.length > 0 ||
     isUploadingImages ||
+    fetchingLinksCount > 0 ||
     Boolean(loadingTemplateId);
 
   return (
@@ -1416,6 +1685,54 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                       </div>
                     )}
 
+                    {/* Fetched Google Docs / Webpages chips */}
+                    {message.links && message.links.length > 0 && (
+                      <div className="mb-2 flex flex-wrap gap-1.5">
+                        {message.links.map((link) => (
+                          <button
+                            key={link.id}
+                            type="button"
+                            onClick={() =>
+                              setModalPreview({
+                                title: link.title,
+                                lang: link.kind === 'google-doc' ? 'google doc' : 'webpage',
+                                code: formatUrlAttachmentPreview(link),
+                              })
+                            }
+                            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-left transition-colors ${
+                              message.role === 'user'
+                                ? 'bg-white/20 hover:bg-white/30 text-white border border-white/20'
+                                : 'bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200'
+                            }`}
+                            title="Click to inspect fetched doc & linked pages"
+                          >
+                            {link.kind === 'google-doc' ? (
+                              <FileText className="w-3.5 h-3.5 shrink-0" />
+                            ) : (
+                              <Globe className="w-3.5 h-3.5 shrink-0" />
+                            )}
+                            <div className="min-w-0 leading-tight">
+                              <div className="text-[11px] font-semibold truncate max-w-[165px]">
+                                {link.title}
+                              </div>
+                              <div
+                                className={`text-[9px] ${
+                                  message.role === 'user' ? 'text-white/80' : 'text-sky-700'
+                                }`}
+                              >
+                                {link.kind === 'google-doc' ? 'Google Doc' : 'Webpage'}
+                                {link.linkedPages.length > 0
+                                  ? ` · +${link.linkedPages.length} linked ${
+                                      link.linkedPages.length === 1 ? 'page' : 'pages'
+                                    }`
+                                  : ''}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
                     {/* Mini pasted-text attachment chips */}
                     {message.attachments && message.attachments.length > 0 && (
                       <div className="mb-2 flex flex-wrap gap-1.5">
@@ -1541,9 +1858,11 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                   ></span>
                 </div>
                 <div className="mt-1 text-[10px] text-slate-500">
-                  {streamState === 'streaming'
-                    ? `Generating with ${activeModelOption.shortLabel}…`
-                    : `Thinking with ${activeModelOption.shortLabel}…`}
+                  {streamState === 'reading'
+                    ? 'Reading link & linked pages…'
+                    : streamState === 'streaming'
+                      ? `Generating with ${activeModelOption.shortLabel}…`
+                      : `Thinking with ${activeModelOption.shortLabel}…`}
                 </div>
               </div>
             </div>
@@ -1692,6 +2011,76 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
             </div>
           )}
 
+          {/* Floating Add Link Popover */}
+          {showLinkInput && (
+            <div
+              ref={linkPopoverRef}
+              className="absolute left-0 right-0 bottom-full mb-2 bg-white rounded-xl shadow-2xl border border-slate-200 p-3 z-40"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                  <Globe className="w-3.5 h-3.5 text-sky-600" />
+                  <span>Read a public Google Doc or webpage</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowLinkInput(false)}
+                  className="p-0.5 text-slate-400 hover:text-slate-600 rounded"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const url = linkInputValue.trim();
+                  if (!url) return;
+                  setLinkInputValue('');
+                  setShowLinkInput(false);
+                  void attachUrlToDraft(url);
+                }}
+                className="flex items-center gap-1.5"
+              >
+                <input
+                  type="url"
+                  value={linkInputValue}
+                  onChange={(e) => setLinkInputValue(e.target.value)}
+                  placeholder="https://docs.google.com/document/d/... or https://..."
+                  autoFocus
+                  required
+                  className="flex-1 text-xs px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20"
+                />
+                <button
+                  type="submit"
+                  className="px-3 py-2 rounded-lg bg-linear-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-semibold hover:brightness-105 transition-all shrink-0"
+                >
+                  Read
+                </button>
+              </form>
+              <p className="mt-1.5 text-[10px] text-slate-500">
+                Supports public Google Docs (including tabs) and automatically reads links inside them for inspiration.
+              </p>
+            </div>
+          )}
+
+          {linkNotice && (
+            <div
+              role="status"
+              className="mb-2 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 shadow-xs"
+            >
+              <ImagePlus className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
+              <span className="flex-1 leading-relaxed break-all">{linkNotice}</span>
+              <button
+                type="button"
+                onClick={() => setLinkNotice(null)}
+                className="p-0.5 text-amber-500 hover:text-amber-800 rounded"
+                aria-label="Dismiss tip"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
           {/* Unified Composer Card */}
           <div
             className={`rounded-2xl bg-white shadow-md border transition-all ${
@@ -1739,6 +2128,54 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                   <div className="inline-flex items-center gap-1.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-700 px-2.5 py-1 text-xs">
                     <Loader2 className="w-3 h-3 animate-spin" />
                     <span>Loading template…</span>
+                  </div>
+                )}
+
+                {/* Fetched Google Docs / Webpage Chips */}
+                {fetchedLinks.map((link) => (
+                  <div
+                    key={link.id}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 pl-2 pr-1 py-1 text-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setModalPreview({
+                          title: link.title,
+                          lang: link.kind === 'google-doc' ? 'google doc' : 'webpage',
+                          code: formatUrlAttachmentPreview(link),
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 text-left hover:underline"
+                      title="Click to inspect fetched doc & linked pages"
+                    >
+                      {link.kind === 'google-doc' ? (
+                        <FileText className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                      ) : (
+                        <Globe className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                      )}
+                      <span className="font-medium max-w-[130px] truncate">{link.title}</span>
+                      {link.linkedPages.length > 0 && (
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 font-semibold">
+                          +{link.linkedPages.length} {link.linkedPages.length === 1 ? 'link' : 'links'}
+                        </span>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeFetchedLink(link.id, link.url)}
+                      className="p-0.5 text-sky-400 hover:text-sky-700 rounded"
+                      aria-label={`Remove ${link.title}`}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+
+                {fetchingLinksCount > 0 && (
+                  <div className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 px-2.5 py-1 text-xs">
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                    <span>Reading link &amp; references…</span>
                   </div>
                 )}
 
@@ -1896,6 +2333,25 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                   <button
                     type="button"
                     onClick={() => {
+                      setShowTemplatePicker(false);
+                      setShowLinkInput((prev) => !prev);
+                    }}
+                    disabled={isLoading}
+                    className={`h-7 px-2 rounded-lg flex items-center gap-1 text-xs font-medium transition-colors disabled:opacity-40 ${
+                      showLinkInput
+                        ? 'bg-sky-100 text-sky-700'
+                        : 'text-slate-500 hover:text-sky-700 hover:bg-sky-50'
+                    }`}
+                    title="Read a public Google Doc or webpage URL"
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Link</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowLinkInput(false);
                       setMentionRange(null);
                       setTemplatePickerQuery('');
                       setPickerHighlightIndex(0);
@@ -1939,7 +2395,7 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
           </div>
 
           <p className="text-[10px] text-slate-400 text-center mt-1.5 hidden md:block">
-            Paste images or long text directly · Type <span className="font-semibold">@</span> to reference templates
+            Paste images, long text, or Google Docs/web URLs · Type <span className="font-semibold">@</span> for templates
           </p>
         </div>
       </div>

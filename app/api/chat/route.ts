@@ -25,12 +25,45 @@ interface TemplateAttachment {
   content: string;
 }
 
+interface LinkedPageSummary {
+  url: string;
+  title: string;
+  kind: 'google-doc' | 'webpage';
+  content: string;
+  description?: string;
+  brandHints?: {
+    themeColor?: string;
+    ogImage?: string;
+    fonts?: string[];
+    colors?: string[];
+  };
+}
+
+interface FailedUrlRef {
+  url: string;
+  reason: string;
+}
+
+interface UrlAttachment {
+  id?: string;
+  url: string;
+  title: string;
+  kind: 'google-doc' | 'webpage';
+  content: string;
+  description?: string;
+  brandHints?: LinkedPageSummary['brandHints'];
+  linkedPages?: LinkedPageSummary[];
+  failedLinkedPages?: FailedUrlRef[];
+}
+
 interface ExtendedMessage {
   role: 'user' | 'assistant' | 'system';
   content: string;
   images?: ImageAttachment[];
   attachments?: TextAttachment[];
   templates?: TemplateAttachment[];
+  links?: UrlAttachment[];
+  failedLinks?: FailedUrlRef[];
 }
 
 const MAX_TOKENS_DEFAULT = 8192;
@@ -71,11 +104,23 @@ When the user provides images:
 - Analyze image content to provide relevant descriptions, styling suggestions, or HTML structure
 - Always incorporate uploaded images into the HTML output using their provided URLs
 
-When the user attaches pasted text/code snippets or references other templates:
+When the user attaches pasted text/code snippets, fetched links (Google Docs or webpages), or references other templates:
 - Pasted attachments contain full text/code the user included without cluttering the chat; use all relevant details from them.
+- Fetched Google Docs and webpages (including linked pages found inside them) provide source copy, facts, quotes, and brand/visual inspiration (fonts, colors, tone, imagery). Use them directly as requested while keeping the current page's layout/template conventions unless asked to redesign.
+- If ANY URL or linked page could not be read (listed under \`[Unreadable URL(s)]\`), NEVER guess or pretend you read its contents. Briefly tell the user which URL could not be read, ask them to take a few screenshots of that page and paste them straight into the chat (Ctrl+V), and continue doing whatever work you can with the information already available.
 - Referenced templates are provided for layout, styling, component, or copy inspiration. Continue editing the current HTML code in the editor unless the user asks you to switch to or rebuild from the referenced template.
 
 When modifying existing code, carefully read the current code and make only the requested changes while preserving the overall structure unless asked to rebuild from scratch.`;
+}
+
+function formatBrandHints(hints?: LinkedPageSummary['brandHints']): string {
+  if (!hints) return '';
+  const parts: string[] = [];
+  if (hints.themeColor) parts.push(`theme-color: ${hints.themeColor}`);
+  if (hints.fonts && hints.fonts.length > 0) parts.push(`fonts: ${hints.fonts.join(', ')}`);
+  if (hints.colors && hints.colors.length > 0) parts.push(`palette: ${hints.colors.join(', ')}`);
+  if (hints.ogImage) parts.push(`og:image: ${hints.ogImage}`);
+  return parts.length > 0 ? `Visual/Brand cues: ${parts.join(' | ')}\n` : '';
 }
 
 function formatMessageText(msg: ExtendedMessage): string {
@@ -93,6 +138,44 @@ function formatMessageText(msg: ExtendedMessage): string {
         `[Attached Snippet: "${label}"]:\n\`\`\`${fenceLang}\n${att.content}\n\`\`\``
       );
     });
+  }
+
+  if (msg.links && msg.links.length > 0) {
+    msg.links.forEach((link) => {
+      const kindLabel = link.kind === 'google-doc' ? 'Google Doc' : 'Webpage';
+      const header = `[Fetched ${kindLabel}: "${link.title}" (${link.url})]`;
+      const descLine = link.description ? `Description: ${link.description}\n` : '';
+      const brandLine = formatBrandHints(link.brandHints);
+      let block = `${header}\n${descLine}${brandLine}\n${link.content}`;
+
+      if (link.linkedPages && link.linkedPages.length > 0) {
+        const subBlocks = link.linkedPages.map((sub) => {
+          const subKind = sub.kind === 'google-doc' ? 'Google Doc' : 'Webpage';
+          const subDesc = sub.description ? `Description: ${sub.description}\n` : '';
+          const subBrand = formatBrandHints(sub.brandHints);
+          return `--- Linked ${subKind} found inside "${link.title}": "${sub.title}" (${sub.url}) ---\n${subDesc}${subBrand}\n${sub.content}`;
+        });
+        block += `\n\n${subBlocks.join('\n\n')}`;
+      }
+
+      if (link.failedLinkedPages && link.failedLinkedPages.length > 0) {
+        const failedLines = link.failedLinkedPages
+          .map((f) => `- ${f.url} (${f.reason})`)
+          .join('\n');
+        block += `\n\n[Unreadable URL(s) linked inside "${link.title}" — prompt the user to take screenshots and paste them into chat if needed]:\n${failedLines}`;
+      }
+
+      sections.push(block);
+    });
+  }
+
+  if (msg.failedLinks && msg.failedLinks.length > 0) {
+    const failedLines = msg.failedLinks
+      .map((f) => `- ${f.url} (${f.reason})`)
+      .join('\n');
+    sections.push(
+      `[Unreadable URL(s) — could not be fetched automatically; prompt the user to take screenshots and paste them into chat so you can continue]:\n${failedLines}`
+    );
   }
 
   if (msg.templates && msg.templates.length > 0) {

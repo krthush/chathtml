@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <!-- Light only: the cream, white and gold palette is the design, so ask
+         clients not to auto-invert it. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Newsletter</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!--[if mso]>
+      <style>
+        * {
+          font-family: Arial, sans-serif !important;
+        }
+      </style>
+    <![endif]-->
+    <style>
+      /* Layout lives in inline styles so it survives clients that strip
+         <head> CSS; this block only adds resets and the phone breakpoint. */
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background-color: #ffffff;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+      table {
+        border-collapse: collapse;
+        mso-table-lspace: 0pt;
+        mso-table-rspace: 0pt;
+      }
+      img {
+        border: 0;
+        outline: none;
+        text-decoration: none;
+        -ms-interpolation-mode: bicubic;
+      }
+      a {
+        color: #000000;
+      }
+
+      @media only screen and (max-width: 620px) {
+        /* Phones: one flat white surface, edge to edge - no cream frame or
+           rounded card. Apps that force dark mode then recolour a single
+           surface instead of stacking mismatched edges. */
+        body,
+        .canvas {
+          background-color: #ffffff !important;
+        }
+        .canvas-pad {
+          padding: 0 !important;
+        }
+        .card {
+          border-radius: 0 !important;
+        }
+        .footer-cell {
+          padding: 4px 22px 32px 22px !important;
+          text-align: left !important;
+        }
+        .px {
+          padding-left: 22px !important;
+          padding-right: 22px !important;
+        }
+        .hero-title {
+          font-size: 28px !important;
+          line-height: 34px !important;
+        }
+        .quote {
+          font-size: 22px !important;
+          line-height: 30px !important;
+        }
+      }
+    </style>
+  </head>
+  <!-- The body stays white: the cream lives on the canvas table, which
+       covers it on desktop. Gmail rewrites the body tag, so a cream body leaked
+       as a strip above the email on phones. -->
+  <body style="margin: 0; padding: 0; background-color: #ffffff">
+    <!-- How to build a newsletter from this template:
+         Copy this file, then edit only the blocks inside the white card
+         (between the card's opening <table> and "Sign-off"). Each block is
+         one <tr>, marked with a comment - reorder, repeat or delete them:
+           Header       orange label + big headline (always first)
+           Intro/Body   greeting and paragraphs; "lead" lines are bold
+           Image        full-width, rounded; link it to the page it shows
+           Image pair   two images side by side (e.g. two posts)
+           Emoji list   emoji in a gold square + bold line + grey line
+           Quote        big bold line, the key phrase highlighted in gold
+           Subheading   a second section inside the same email
+           CTA          gold button, optional "or ..." text link under it
+         Keep the layout in inline styles (email clients strip <head> CSS)
+         and leave the sign-off, footer and unsubscribe tags as they are -
+         the Faved logo signs off at the bottom, never above the content.
+         Keep the canvas / canvas-pad / card / footer-cell classes too: on
+         phones they flatten the email to one white surface, which is what
+         stops dark-mode apps showing mismatched edges.
+         Never write a literal opening body tag inside an HTML comment:
+         SendGrid's Single Sends parser ignores comments and injects its
+         open-tracking pixel after the first match, commenting out the pixel. -->
+    <!-- Preheader: shown in the inbox preview, hidden in the email body.
+         The trailing characters stop body text from leaking into the
+         preview. -->
+    <div
+      style="
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        mso-hide: all;
+        font-size: 1px;
+        line-height: 1px;
+        color: #ffffff;
+        opacity: 0;
+      "
+    >
+      A short teaser line that shows in the inbox preview.
+      &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+    </div>
+
+    <table
+      class="canvas"
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      style="background-color: #f7f3ea"
+    >
+      <tr>
+        <td
+          class="canvas-pad"
+          align="center"
+          style="padding: 28px 12px 36px 12px"
+        >
+          <!--[if mso]><table role="presentation" width="720" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+          <table
+            class="card"
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="
+              max-width: 720px;
+              background-color: #ffffff;
+              border-radius: 24px;
+              font-family:
+                Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                Helvetica, Arial, sans-serif;
+              color: #1f2937;
+            "
+          >
+            <!-- Header: label + headline on white -->
+            <tr>
+              <td class="px" style="padding: 44px 44px 0 44px">
+                <p
+                  style="
+                    margin: 0;
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 800;
+                    letter-spacing: 1.2px;
+                    text-transform: uppercase;
+                    color: #ef8a17;
+                  "
+                >
+                  New Feature Launch
+                </p>
+                <h1
+                  class="hero-title"
+                  style="
+                    margin: 12px 0 0 0;
+                    font-size: 34px;
+                    line-height: 40px;
+                    font-weight: 800;
+                    letter-spacing: -0.8px;
+                    color: #000000;
+                  "
+                >
+                  We just shipped something you&rsquo;ll love
+                </h1>
+              </td>
+            </tr>
+
+            <!-- Intro -->
+            <tr>
+              <td class="px" style="padding: 24px 44px 0 44px">
+                <p
+                  style="
+                    margin: 0 0 16px 0;
+                    font-size: 16px;
+                    line-height: 26px;
+                    color: #111827;
+                    font-weight: 600;
+                  "
+                >
+                  Hi {{ insert first_name 'default=there' }},
+                </p>
+                <p
+                  style="
+                    margin: 0 0 16px 0;
+                    font-size: 16px;
+                    line-height: 26px;
+                    color: #111827;
+                    font-weight: 700;
+                  "
+                >
+                  You can now save multiple creators, all in one go! 🎉
+                </p>
+                <p
+                  style="
+                    margin: 0 0 16px 0;
+                    font-size: 16px;
+                    line-height: 26px;
+                    color: #374151;
+                  "
+                >
+                  The best part? It works across teams!! So you can share your
+                  saved lists across multiple team mates.
+                </p>
+                <p
+                  style="
+                    margin: 0;
+                    font-size: 16px;
+                    line-height: 26px;
+                    color: #374151;
+                  "
+                >
+                  See it in action below! 🎬
+                </p>
+              </td>
+            </tr>
+
+            <!-- Image -->
+            <tr>
+              <td class="px" align="center" style="padding: 28px 44px 0 44px">
+                <a
+                  href="https://www.faved.com/app/youtube"
+                  target="_blank"
+                  style="text-decoration: none"
+                >
+                  <img
+                    src="http://cdn.mcauto-images-production.sendgrid.net/59ca8f413fc56e18/f333a2b9-1c8a-49c6-82d1-cf27530edfe2/637x360.gif"
+                    alt="Feature Preview"
+                    width="632"
+                    style="
+                      display: block;
+                      width: 100%;
+                      max-width: 100%;
+                      height: auto;
+                      border: 0;
+                      border-radius: 16px;
+                    "
+                  />
+                </a>
+              </td>
+            </tr>
+
+            <!-- Emoji list -->
+            <tr>
+              <td class="px" style="padding: 30px 44px 0 44px">
+                <p
+                  style="
+                    margin: 0 0 16px 0;
+                    font-size: 12px;
+                    line-height: 16px;
+                    font-weight: 800;
+                    letter-spacing: 1.2px;
+                    text-transform: uppercase;
+                    color: #ef8a17;
+                  "
+                >
+                  What&rsquo;s new
+                </p>
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      width="44"
+                      valign="top"
+                      style="padding: 0 0 16px 0"
+                    >
+                      <table
+                        role="presentation"
+                        width="40"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                      >
+                        <tr>
+                          <td
+                            width="40"
+                            height="40"
+                            align="center"
+                            valign="middle"
+                            bgcolor="#fff4dc"
+                            style="
+                              width: 40px;
+                              height: 40px;
+                              background-color: #fff4dc;
+                              border-radius: 12px;
+                              font-size: 18px;
+                              line-height: 18px;
+                              text-align: center;
+                              vertical-align: middle;
+                            "
+                          >
+                            ⚡
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    <td
+                      valign="top"
+                      style="padding: 0 0 16px 16px"
+                    >
+                      <p
+                        style="
+                          margin: 0;
+                          font-size: 16px;
+                          line-height: 22px;
+                          font-weight: 700;
+                          color: #000000;
+                        "
+                      >
+                        Lightning fast performance
+                      </p>
+                      <p
+                        style="
+                          margin: 3px 0 0 0;
+                          font-size: 15px;
+                          line-height: 22px;
+                          color: #6b7280;
+                        "
+                      >
+                        We&rsquo;ve optimized everything under the hood &ndash; pages
+                        load 3x faster.
+                      </p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      width="44"
+                      valign="top"
+                      style="padding: 16px 0 16px 0;
+                        border-top: 1px solid #f0ece4"
+                    >
+                      <table
+                        role="presentation"
+                        width="40"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                      >
+                        <tr>
+                          <td
+                            width="40"
+                            height="40"
+                            align="center"
+                            valign="middle"
+                            bgcolor="#fff4dc"
+                            style="
+                              width: 40px;
+                              height: 40px;
+                              background-color: #fff4dc;
+                              border-radius: 12px;
+                              font-size: 18px;
+                              line-height: 18px;
+                              text-align: center;
+                              vertical-align: middle;
+                            "
+                          >
+                            🎨
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    <td
+                      valign="top"
+                      style="padding: 16px 0 16px 16px;
+                        border-top: 1px solid #f0ece4"
+                    >
+                      <p
+                        style="
+                          margin: 0;
+                          font-size: 16px;
+                          line-height: 22px;
+                          font-weight: 700;
+                          color: #000000;
+                        "
+                      >
+                        Redesigned interface
+                      </p>
+                      <p
+                        style="
+                          margin: 3px 0 0 0;
+                          font-size: 15px;
+                          line-height: 22px;
+                          color: #6b7280;
+                        "
+                      >
+                        A cleaner, more intuitive design that gets out of your way.
+                      </p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      width="44"
+                      valign="top"
+                      style="padding: 16px 0 0 0;
+                        border-top: 1px solid #f0ece4"
+                    >
+                      <table
+                        role="presentation"
+                        width="40"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                      >
+                        <tr>
+                          <td
+                            width="40"
+                            height="40"
+                            align="center"
+                            valign="middle"
+                            bgcolor="#fff4dc"
+                            style="
+                              width: 40px;
+                              height: 40px;
+                              background-color: #fff4dc;
+                              border-radius: 12px;
+                              font-size: 18px;
+                              line-height: 18px;
+                              text-align: center;
+                              vertical-align: middle;
+                            "
+                          >
+                            🤝
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                    <td
+                      valign="top"
+                      style="padding: 16px 0 0 16px;
+                        border-top: 1px solid #f0ece4"
+                    >
+                      <p
+                        style="
+                          margin: 0;
+                          font-size: 16px;
+                          line-height: 22px;
+                          font-weight: 700;
+                          color: #000000;
+                        "
+                      >
+                        New collaboration features
+                      </p>
+                      <p
+                        style="
+                          margin: 3px 0 0 0;
+                          font-size: 15px;
+                          line-height: 22px;
+                          color: #6b7280;
+                        "
+                      >
+                        Real-time updates, seamless sharing, and more.
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Quote -->
+            <tr>
+              <td class="px" style="padding: 28px 44px 0 44px">
+                <p
+                  class="quote"
+                  style="
+                    margin: 0;
+                    font-size: 26px;
+                    line-height: 34px;
+                    font-weight: 800;
+                    letter-spacing: -0.5px;
+                    color: #000000;
+                  "
+                >
+                  Review and book creators faster than ever,
+                  <span style="background-color: #ffeeb8; padding: 0 4px"
+                    >with guaranteed responses.</span
+                  >
+                </p>
+              </td>
+            </tr>
+
+            <!-- CTA -->
+            <tr>
+              <td class="px" align="center" style="padding: 32px 44px 0 44px">
+                <table
+                  role="presentation"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      align="center"
+                      bgcolor="#fcb150"
+                      style="
+                        background-color: #fcb150;
+                        background-image: linear-gradient(
+                          180deg,
+                          #fcb150 0%,
+                          #ffe57b 100%
+                        );
+                        border-radius: 14px;
+                      "
+                    >
+                      <a
+                        href="https://www.faved.com/app/youtube"
+                        target="_blank"
+                        style="
+                          display: inline-block;
+                          padding: 16px 36px;
+                          font-size: 16px;
+                          line-height: 20px;
+                          font-weight: 800;
+                          color: #000000;
+                          text-decoration: none;
+                          border-radius: 14px;
+                        "
+                        >Try Now &rarr;</a
+                      >
+                    </td>
+                  </tr>
+                </table>
+                <p
+                  style="
+                    margin: 14px 0 0 0;
+                    font-size: 14px;
+                    line-height: 20px;
+                    color: #6b7280;
+                  "
+                >
+                  or
+                  <a
+                    href="https://www.faved.com"
+                    target="_blank"
+                    style="
+                      color: #000000;
+                      font-weight: 600;
+                      text-decoration: none;
+                      border-bottom: 1px solid #fcb150;
+                    "
+                    >see it in action on faved.com</a
+                  >
+                </p>
+              </td>
+            </tr>
+
+            <!-- Sign-off: the Faved logo signs the email - it lives here, not
+                 above the content. -->
+            <tr>
+              <td class="px" style="padding: 40px 44px 36px 44px">
+                <div
+                  style="
+                    border-top: 1px solid #f0ece4;
+                    font-size: 0;
+                    line-height: 0;
+                  "
+                >
+                  &nbsp;
+                </div>
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                  style="margin-top: 26px"
+                >
+                  <tr>
+                    <td valign="middle">
+                      <a
+                        href="https://www.faved.com"
+                        target="_blank"
+                        style="text-decoration: none"
+                      >
+                        <img
+                          src="http://cdn.mcauto-images-production.sendgrid.net/59ca8f413fc56e18/61c030f0-04bc-4c34-ac58-8dce3052006a/780x180.png"
+                          alt="Faved"
+                          width="139"
+                          height="32"
+                          style="
+                            display: block;
+                            width: 139px;
+                            height: 32px;
+                            border: 0;
+                          "
+                        />
+                      </a>
+                      <p
+                        style="
+                          margin: 6px 0 0 0;
+                          font-size: 14px;
+                          line-height: 20px;
+                          font-weight: 600;
+                          color: #111827;
+                        "
+                      >
+                        Sponsorships in 24 hours.
+                      </p>
+                      <p
+                        style="
+                          margin: 4px 0 0 0;
+                          font-size: 14px;
+                          line-height: 20px;
+                          color: #6b7280;
+                        "
+                      >
+                        Questions? Just hit reply and one of us will get back
+                        to you!
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+
+          <!-- Footer: outside the card, on the cream background -->
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="
+              max-width: 720px;
+              font-family:
+                Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                Helvetica, Arial, sans-serif;
+            "
+          >
+            <tr>
+              <td
+                class="footer-cell"
+                align="center"
+                style="
+                  padding: 22px 24px 0 24px;
+                  font-size: 12px;
+                  line-height: 18px;
+                  color: #8a8578;
+                "
+              >
+                <a
+                  href="https://www.faved.com"
+                  target="_blank"
+                  style="color: #57534e; text-decoration: none; font-weight: 600"
+                  >faved.com</a
+                >
+                &nbsp;&middot;&nbsp; Faved Ltd, Office 142, Spaces The Foundry, 77 Fulham Palace Rd,
+                London W6 8AF
+                <br />
+                <a
+                  class="Unsubscribe--unsubscribeLink"
+                  href="{{{unsubscribe}}}"
+                  target="_blank"
+                  style="color: #8a8578; text-decoration: underline"
+                  >Unsubscribe</a
+                >
+                &nbsp;&middot;&nbsp; &copy; 2026 Faved Ltd. All rights reserved.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

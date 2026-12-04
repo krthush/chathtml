@@ -31,18 +31,27 @@ npm install
 
 ### 2. Set Up Environment Variables
 
-Create a `.env.local` file in the root directory and add your API keys:
+Create a `.env.local` (or `.env`) file in the root directory and add your environment variables:
 
 ```env
-OPENAI_API_KEY=sk-your-api-key-here
+SITE_PASSWORD=your-site-password
+OPENAI_API_KEY=sk-your-openai-api-key-here
+ANTHROPIC_API_KEY=sk-ant-your-anthropic-api-key-here
 BLOB_READ_WRITE_TOKEN=your-vercel-blob-token
 ```
 
-**Getting a Vercel Blob Token:**
-1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
-2. Navigate to Storage → Create → Blob Storage
-3. Create a new blob store
-4. Copy the `BLOB_READ_WRITE_TOKEN` from the store settings
+**Models:**
+- **GPT-6 Luna** (`gpt-6-luna`, default) — OpenAI (`OPENAI_API_KEY`)
+- **GPT-6.2 Sol** (`gpt-6.2-sol`) — OpenAI (`OPENAI_API_KEY`)
+- **Claude Fable 5.2** (`claude-fable-5-2`) — Anthropic (`ANTHROPIC_API_KEY`)
+
+**Password Protection:**
+Set `SITE_PASSWORD` to require a password before accessing the site or any API routes. Changing `SITE_PASSWORD` immediately invalidates existing sessions.
+
+**Vercel Blob Storage (OIDC / Local Dev):**
+1. Go to [Vercel Dashboard](https://vercel.com/dashboard) → Storage → your Blob store
+2. Enable OIDC on the connected project (`@vercel/blob` `^2.9.0` supports OIDC automatically with no code changes — Vercel injects `BLOB_STORE_ID` and `VERCEL_OIDC_TOKEN`)
+3. For local development, run `vercel env pull` (or set `BLOB_READ_WRITE_TOKEN` in `.env.local`)
 
 ### 3. Run the Development Server
 

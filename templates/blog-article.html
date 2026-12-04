@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Your Blog Post Title | Faved Blog</title>
+    <meta
+      content="A clear, concise summary of your blog post for search engines and social previews."
+      name="description"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Faved" />
+    <meta
+      name="keywords"
+      content="influencer marketing, brand sponsorships, creator partnerships, creator economy"
+    />
+    <meta content="Your Blog Post Title | Faved Blog" property="og:title" />
+    <meta
+      content="A clear, concise summary of your blog post for search engines and social previews."
+      property="og:description"
+    />
+    <meta content="https://www.faved.com/logo-name.png" property="og:image" />
+    <meta property="og:site_name" content="Faved" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://www.faved.com/blog/your-post-slug" />
+    <meta content="Your Blog Post Title | Faved Blog" property="twitter:title" />
+    <meta
+      content="A clear, concise summary of your blog post for search engines and social previews."
+      property="twitter:description"
+    />
+    <meta content="https://www.faved.com/logo-name.png" property="twitter:image" />
+    <meta property="og:type" content="article" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link rel="canonical" href="https://www.faved.com/blog/your-post-slug" />
+    <meta name="twitter:site" content="@faved" />
+    <meta name="twitter:creator" content="@faved" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap"
+    />
+
+    <!-- Favicon -->
+    <link
+      href="https://www.faved.com/images/favicon.png"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link
+      href="https://www.faved.com/images/webclip.png"
+      rel="apple-touch-icon"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "snow-50": "#fcfcfc",
+              "gold-50": "#fff7ee",
+              "gold-100": "#ffe57b",
+              "gold-200": "#fcb150",
+            },
+            fontFamily: {
+              sans: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "Helvetica",
+                "Arial",
+                "sans-serif",
+              ],
+              caveat: ["Caveat", "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Diagonal shine streak shared by the gold "Sign Up" buttons and logo */
+      .btn-gold,
+      .logo-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-gold::after,
+      .logo-shine::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -150%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.55) 50%,
+          transparent 100%
+        );
+        transform: skewX(-20deg);
+        pointer-events: none;
+        transition: left 0.75s ease;
+      }
+      .btn-gold:hover::after,
+      .logo-shine:hover::after {
+        left: 150%;
+      }
+
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        background-image: linear-gradient(180deg, #fcb150 0%, #ffe57b 100%);
+        color: #000;
+        font-weight: 700;
+        border-radius: 1rem;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        text-decoration: none;
+        transition: filter 0.2s ease;
+      }
+      .btn-gold:hover {
+        filter: brightness(1.08);
+      }
+      .btn-gold svg {
+        transition: transform 0.2s ease;
+      }
+      .btn-gold:hover svg {
+        transform: translateX(3px);
+      }
+
+      /* Long-form article typography scoped to .post-body */
+      .post-body {
+        color: #374151;
+        font-size: 1.0625rem;
+        line-height: 1.75;
+      }
+      .post-body p {
+        margin: 0 0 1rem;
+        text-align: left;
+      }
+      .post-body h2 {
+        margin: 2rem 0 1rem;
+        font-size: 1.5rem;
+        line-height: 1.3;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #0f172a;
+      }
+      .post-body h3 {
+        margin: 1.75rem 0 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .post-body h4 {
+        margin: 1.25rem 0 0.375rem;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #374151;
+      }
+      .post-body ul,
+      .post-body ol {
+        padding-left: 1.5rem;
+      }
+      .post-body ul {
+        margin: 0.75rem 0;
+        list-style: disc;
+      }
+      .post-body ol {
+        list-style: decimal;
+      }
+      .post-body li {
+        margin: 0.5rem 0;
+        padding-left: 0.125rem;
+      }
+      .post-body a {
+        color: #2563eb;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .post-body strong {
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .post-body figure {
+        margin: 1rem 0;
+      }
+      .post-body img {
+        border-radius: 0.75rem;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+
+    <!-- PostHog -->
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              (2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                }));
+            }
+            (((p = t.createElement("script")).type = "text/javascript"),
+              (p.async = !0),
+              (p.src =
+                s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") +
+                "/static/array.js"),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
+                p,
+                r,
+              ));
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                u.toString = function (t) {
+                  var e = "posthog";
+                  return (
+                    "posthog" !== a && (e += "." + a),
+                    t || (e += " (stub)"),
+                    e
+                  );
+                },
+                u.people.toString = function () {
+                  return u.toString(1) + ".people (stub)";
+                },
+                o =
+                  "capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId setPersonProperties".split(
+                    " ",
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+      posthog.init("phc_tHOy79VGp64Jj6jKMFlXHVHY5V1e7qXlGrFKZoRZRec", {
+        api_host: "https://us.i.posthog.com",
+        person_profiles: "identified_only",
+        disable_session_recording: true,
+        cookieless_mode: "always",
+      });
+    </script>
+  </head>
+
+  <body class="font-sans text-gray-900 bg-white">
+    <div>
+      <!-- Navigation -->
+      <header class="sticky top-0 z-50 bg-white">
+        <nav class="min-h-20 flex justify-center items-center px-4">
+          <div
+            class="max-w-7xl flex-1 mx-auto relative flex justify-between items-center"
+          >
+            <!-- Logo -->
+            <div class="flex items-center">
+              <a
+                href="https://www.faved.com/"
+                class="logo-shine flex items-center mr-2.5"
+              >
+                <img
+                  src="https://www.faved.com/images/icon.svg"
+                  width="32"
+                  height="32"
+                  alt="Faved Logo"
+                  class="mx-2.5"
+                />
+                <span class="text-3xl font-bold text-gold-200">Faved</span>
+              </a>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center justify-end gap-3">
+              <a
+                href="https://www.faved.com/creators"
+                class="text-black text-base leading-tight font-bold pr-2 transition-opacity duration-200 hover:text-gray-500 hover:underline"
+                >I'm A Creator</a
+              >
+              <a
+                href="https://www.faved.com/app/all/discover?mode=brands"
+                class="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-2 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
+                >Log In</a
+              >
+              <a
+                href="https://www.faved.com/onboarding/brands"
+                class="btn-gold inline-flex items-center justify-center px-6 py-2 text-base"
+                >Sign Up<svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" /></svg
+              ></a>
+              <div class="w-5"></div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+              id="m-nav-button"
+              class="md:hidden w-6 h-12 flex flex-col justify-center items-center p-0 relative"
+              aria-label="Toggle mobile menu"
+            >
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-4"></span>
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-5"></span>
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-6"></span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div
+          id="m-nav-container"
+          class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4"
+        >
+          <div class="flex flex-col items-center gap-3">
+            <a
+              href="https://www.faved.com/creators"
+              class="w-44 text-center text-black text-base py-3 font-bold transition-opacity duration-200 hover:text-gray-500 hover:underline"
+              >I'm A Creator</a
+            >
+            <a
+              href="https://www.faved.com/app/all/discover?mode=brands"
+              class="w-44 inline-flex items-center justify-center rounded-2xl bg-white px-6 py-2 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
+              >Log In</a
+            >
+            <a
+              href="https://www.faved.com/onboarding/brands"
+              class="btn-gold w-44 inline-flex items-center justify-center px-6 py-2 text-base"
+              >Sign Up<svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero -->
+        <section class="px-6 pt-12 pb-8 md:pt-16">
+          <div class="max-w-5xl mx-auto">
+            <!-- Breadcrumb / eyebrow -->
+            <p class="text-sm font-bold text-gold-200 uppercase tracking-wider">
+              <a
+                href="https://www.faved.com/blog"
+                class="no-underline hover:underline"
+                >Blog</a
+              >
+              <span class="mx-1.5 text-gray-300" aria-hidden="true">&middot;</span>
+              <span class="text-gray-900">Playbook &amp; Guide</span>
+            </p>
+
+            <h1
+              class="mt-5 text-4xl md:text-6xl font-bold leading-tight tracking-tight text-black"
+            >
+              How Smart Brands Scale Creator Campaigns in 2026
+            </h1>
+
+            <p
+              class="mt-6 max-w-3xl text-lg md:text-xl font-medium text-gray-600"
+            >
+              A practical guide to turning creator partnerships into a
+              repeatable, high-ROI growth channel &ndash; from sourcing the
+              right creators to measuring real conversions.
+            </p>
+
+            <p class="mt-8 text-sm font-medium text-gray-400">
+              December 2026
+            </p>
+          </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="pt-4 pb-24 px-6">
+          <div class="max-w-5xl mx-auto">
+            <!-- Article Content -->
+            <article class="post-body" aria-label="Blog article content">
+              <p>
+                Creator marketing has evolved from experimental one-off posts
+                into one of the highest-leverage acquisition channels for modern
+                brands. The teams seeing compounding returns aren&rsquo;t
+                relying on spreadsheets and cold DMs &ndash; they&rsquo;re
+                building repeatable workflows.
+              </p>
+
+              <p>
+                In this guide, we break down the exact systems, benchmarks, and
+                structures high-performing marketing teams use to book, manage,
+                and scale creator campaigns without burning weeks on manual
+                coordination.
+              </p>
+
+              <h2>In This Guide</h2>
+              <ol
+                class="my-8 rounded-2xl border border-slate-200 bg-slate-50 px-6 py-5 text-sm leading-6"
+                aria-label="Table of contents"
+              >
+                <li class="ml-4">
+                  <a href="#section-1">Why repeatable workflows beat one-off deals</a>
+                </li>
+                <li class="ml-4">
+                  <a href="#section-2">Step 1: Define clear creator criteria</a>
+                </li>
+                <li class="ml-4">
+                  <a href="#section-3">Step 2: Write fast, tight briefs</a>
+                </li>
+                <li class="ml-4">
+                  <a href="#faqs">Frequently asked questions</a>
+                </li>
+              </ol>
+
+              <h2 id="section-1">Why Repeatable Workflows Beat One-Off Deals</h2>
+              <p>
+                Manual outreach works when you&rsquo;re booking two or three
+                creators a quarter. Once you&rsquo;re running dozens of posts
+                across YouTube, TikTok, Instagram, X, and LinkedIn, the
+                bottleneck quickly shifts from budget to operations.
+              </p>
+              <p>
+                Centralizing creator discovery, transparent pricing, briefs,
+                content approvals, and payments lets small teams run campaigns
+                that used to require an entire agency.
+              </p>
+
+              <!-- Featured Card Block (duplicate or remove as needed) -->
+              <article
+                class="relative my-10 scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                id="section-2"
+              >
+                <div
+                  class="mb-4 inline-flex w-fit items-center rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold tracking-wide text-white"
+                >
+                  Play #1
+                </div>
+                <h3>1. Define Clear Creator Criteria</h3>
+                <p>
+                  Start with audience fit and past sponsorship performance
+                  rather than raw follower counts. Look at recent average views,
+                  audience geography, and whether the creator already talks
+                  about problems your product solves.
+                </p>
+                <h4>What to look for:</h4>
+                <ul>
+                  <li>
+                    <strong>Consistent median views:</strong> Check the last 10
+                    uploads rather than one viral outlier.
+                  </li>
+                  <li>
+                    <strong>Proven integration style:</strong> Creators who
+                    weave products naturally into their format convert better.
+                  </li>
+                  <li>
+                    <strong>Fast response times:</strong> Working with vetted
+                    creators who publish upfront pricing eliminates weeks of
+                    back-and-forth.
+                  </li>
+                </ul>
+              </article>
+
+              <article
+                class="relative my-10 scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                id="section-3"
+              >
+                <div
+                  class="mb-4 inline-flex w-fit items-center rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold tracking-wide text-white"
+                >
+                  Play #2
+                </div>
+                <h3>2. Write Fast, Tight Briefs</h3>
+                <p>
+                  Over-scripted briefs produce stiff reads that audiences skip.
+                  Give creators three crisp talking points, one clear call to
+                  action, and let them deliver it in their own voice.
+                </p>
+                <h4>Key takeaways:</h4>
+                <ul>
+                  <li>
+                    <strong>Keep it to one page:</strong> Core message, must-show
+                    product moment, and tracking link.
+                  </li>
+                  <li>
+                    <strong>Automate draft checks:</strong> Review key brand
+                    points quickly so content goes live on schedule.
+                  </li>
+                </ul>
+              </article>
+
+              <h3 id="faqs">FAQs</h3>
+              <div
+                class="my-6 rounded-2xl border border-slate-200 bg-slate-50 p-6"
+              >
+                <p>
+                  <strong>1. How fast can a brand launch a creator campaign?</strong><br />
+                  With vetted creators and upfront pricing, teams regularly go
+                  from shortlisting creators to accepted offers in under 24
+                  hours.
+                </p>
+                <p>
+                  <strong>2. How should we measure campaign ROI?</strong><br />
+                  Track cost per view, cost per click via custom tracking links,
+                  and direct conversions alongside post-purchase attribution.
+                </p>
+              </div>
+            </article>
+
+            <!-- About Faved Section -->
+            <div class="mt-8">
+              <h2 class="mb-4 text-2xl font-bold text-black">About Faved</h2>
+              <p class="mb-4 text-gray-700">
+                Faved allows you to book influencers directly on the platform.
+                You don&rsquo;t have to waste hours cold outreaching influencers
+                and hoping they reply.
+              </p>
+              <p class="mb-4 text-gray-700">
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  href="https://www.faved.com/onboarding/brands"
+                  class="text-blue-600 underline"
+                >
+                  If you find it hard to search for the perfect influencers or
+                  get in touch with them, sign up here!
+                </a>
+              </p>
+            </div>
+
+            <!-- Back to Blog Button -->
+            <div class="mt-5">
+              <a
+                href="https://www.faved.com/blog"
+                class="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-2 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
+                >Back to Blog</a
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Section -->
+      <footer class="bg-black pt-16 pb-8">
+        <div class="max-w-screen-xl mx-auto px-6">
+          <div
+            class="grid gap-x-12 gap-y-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1.2fr_1.2fr_1.4fr_1.5fr]"
+          >
+            <!-- Column 1: Brand -->
+            <div class="pr-0">
+              <a href="https://www.faved.com/" class="inline-block h-8">
+                <span class="text-3xl font-bold text-white">Faved</span>
+              </a>
+              <div class="mt-3">
+                <p class="text-gray-300 text-base font-medium">
+                  Sponsorships in 24 hours.
+                </p>
+              </div>
+              <div class="mt-5">
+                <a
+                  href="https://www.faved.com/onboarding/brands"
+                  class="btn-gold inline-flex items-center justify-center py-2 px-8 text-base"
+                  >Sign Up<svg
+                    class="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </div>
+
+            <!-- Column 2: Useful Links -->
+            <div>
+              <div class="text-gold-200 mb-4 text-sm font-semibold leading-7">
+                Useful links
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <a
+                  href="https://www.faved.com/terms"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Terms Of Service</a
+                >
+                <a
+                  href="https://www.faved.com/privacy"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Privacy Policy</a
+                >
+                <a
+                  href="https://www.faved.com/data-sources"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Data Sources</a
+                >
+                <a
+                  href="https://www.faved.com/blog"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Case Studies &amp; Blog</a
+                >
+                <a
+                  href="https://www.faved.com/referrals"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Referrals</a
+                >
+              </div>
+            </div>
+
+            <!-- Column 3: Features -->
+            <div>
+              <div class="text-gold-200 mb-4 text-sm font-semibold leading-7">
+                Features
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <a
+                  href="https://www.faved.com/scale-creator-outreach"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Scale Creator Outreach</a
+                >
+                <a
+                  href="https://www.faved.com/fundraise-announcements"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Fundraise Announcements</a
+                >
+                <a
+                  href="https://www.faved.com/ai-content-review"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >AI Content Review</a
+                >
+                <a
+                  href="https://www.faved.com/integrate-shopify"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Integrate Shopify</a
+                >
+              </div>
+            </div>
+
+            <!-- Column 4: Contact -->
+            <div>
+              <div class="text-gold-200 mb-4 text-sm font-semibold leading-7">
+                Contact Us
+              </div>
+              <div>
+                <p class="text-gray-400 text-sm font-medium leading-6">
+                  Faved Ltd.<br />
+                  77 Fulham Palace Road,<br />
+                  London, United Kingdom<br />
+                  W6 8AF
+                </p>
+              </div>
+            </div>
+
+            <!-- Column 5: Social/Email -->
+            <div>
+              <div class="flex flex-col gap-4">
+                <a
+                  href="https://developers.google.com/youtube/v3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Developed with YouTube"
+                  class="inline-block"
+                >
+                  <img
+                    src="https://www.faved.com/images/developed-with-youtube-sentence-case-light.png"
+                    alt="Developed with YouTube"
+                    width="700"
+                    height="250"
+                    style="
+                      width: 200px;
+                      height: auto;
+                      margin-left: -30px;
+                      margin-bottom: -20px;
+                      margin-top: -12px;
+                    "
+                  />
+                </a>
+                <div class="flex items-center gap-4">
+                  <a
+                    href="https://www.linkedin.com/company/faved"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://x.com/favedltd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X (Twitter)"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/favedltd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                    </svg>
+                  </a>
+                </div>
+                <a
+                  href="mailto:brands@faved.com"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >brands@faved.com</a
+                >
+                <a
+                  href="mailto:creators@faved.com"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >creators@faved.com</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Copyright -->
+          <div
+            class="flex justify-start items-center mt-12 border-t border-gray-800 pt-6"
+          >
+            <p class="text-gray-400 text-sm font-medium m-0">Copyright Faved</p>
+            <div class="w-1 h-1 bg-gold-200 rounded-full mx-2.5"></div>
+            <p class="text-gray-400 text-sm font-medium m-0">2026</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+      document
+        .getElementById("m-nav-button")
+        .addEventListener("click", function () {
+          const mobileMenu = document.getElementById("m-nav-container");
+          mobileMenu.classList.toggle("hidden");
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>[Feature Name] | Faved</title>
+    <meta
+      content="Automate creator sponsorships faster with [Feature Name] on Faved."
+      name="description"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Faved" />
+    <meta
+      name="keywords"
+      content="influencer marketing, creator sponsorships, creator outreach, Faved"
+    />
+    <meta content="[Feature Name] | Faved" property="og:title" />
+    <meta
+      content="Automate creator sponsorships faster with [Feature Name] on Faved."
+      property="og:description"
+    />
+    <meta content="https://www.faved.com/logo-name.png" property="og:image" />
+    <meta property="og:site_name" content="Faved" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://www.faved.com/feature-slug" />
+    <meta content="[Feature Name] | Faved" property="twitter:title" />
+    <meta
+      content="Automate creator sponsorships faster with [Feature Name] on Faved."
+      property="twitter:description"
+    />
+    <meta content="https://www.faved.com/logo-name.png" property="twitter:image" />
+    <meta property="og:type" content="website" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link rel="canonical" href="https://www.faved.com/feature-slug" />
+    <meta name="twitter:site" content="@faved" />
+    <meta name="twitter:creator" content="@faved" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap"
+    />
+
+    <!-- Favicon -->
+    <link
+      href="https://www.faved.com/images/favicon.png"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link
+      href="https://www.faved.com/images/webclip.png"
+      rel="apple-touch-icon"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "snow-50": "#fcfcfc",
+              "gold-50": "#fff7ee",
+              "gold-100": "#ffe57b",
+              "gold-200": "#fcb150",
+            },
+            fontFamily: {
+              sans: [
+                "Inter",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "Helvetica",
+                "Arial",
+                "sans-serif",
+              ],
+              caveat: ["Caveat", "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Diagonal shine streak shared by the gold "Sign Up" buttons and logo */
+      .btn-gold,
+      .logo-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-gold::after,
+      .logo-shine::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -150%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.55) 50%,
+          transparent 100%
+        );
+        transform: skewX(-20deg);
+        pointer-events: none;
+        transition: left 0.75s ease;
+      }
+      .btn-gold:hover::after,
+      .logo-shine:hover::after {
+        left: 150%;
+      }
+
+      .btn-gold {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        background-image: linear-gradient(180deg, #fcb150 0%, #ffe57b 100%);
+        color: #000;
+        font-weight: 700;
+        border-radius: 1rem;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        text-decoration: none;
+        transition: filter 0.2s ease;
+      }
+      .btn-gold:hover {
+        filter: brightness(1.08);
+      }
+      .btn-gold svg {
+        transition: transform 0.2s ease;
+      }
+      .btn-gold:hover svg {
+        transform: translateX(3px);
+      }
+
+      /* Gold gradient numerals and headline highlight */
+      .stat-number,
+      .hero-title-gold {
+        background-image: linear-gradient(180deg, #ffe57b 0%, #fcb150 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-title-gold.is-shimmering {
+        background-image:
+          linear-gradient(
+            110deg,
+            transparent 42%,
+            rgba(255, 255, 255, 0.9) 50%,
+            transparent 58%
+          ),
+          linear-gradient(180deg, #fcb150 0%, #ef8a17 100%);
+        background-size:
+          250% 100%,
+          100% 100%;
+        background-repeat: no-repeat;
+        animation: heroShimmer 3.2s ease-in-out infinite;
+      }
+      @keyframes heroShimmer {
+        0% {
+          background-position: -50% 0, 0 0;
+        }
+        55% {
+          background-position: 100% 0, 0 0;
+        }
+        100% {
+          background-position: -50% 0, 0 0;
+        }
+      }
+
+      @keyframes livePulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.35;
+          transform: scale(0.8);
+        }
+      }
+      .live-dot {
+        display: block;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        background-color: #fcb150;
+        animation: livePulse 2s ease-in-out infinite;
+      }
+
+      /* Faint graph-paper hero backdrop matching Faved feature pages */
+      .feature-hero {
+        position: relative;
+        overflow: hidden;
+        background-color: #fff;
+      }
+      .feature-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+        pointer-events: none;
+      }
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 1rem 0.45rem 0.75rem;
+        border-radius: 9999px;
+        background-color: rgba(255, 255, 255, 0.85);
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: #111827;
+      }
+
+      /* Soft amber halo behind the right preview card */
+      .preview-wrap {
+        position: relative;
+      }
+      .preview-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 8% -6% 10% -6%;
+        border-radius: 2rem;
+        background: radial-gradient(
+          closest-side,
+          rgba(252, 177, 80, 0.35),
+          transparent
+        );
+        filter: blur(26px);
+        pointer-events: none;
+      }
+      .preview-card {
+        position: relative;
+        border-radius: 1.5rem;
+        background-color: rgba(255, 255, 255, 0.96);
+        box-shadow:
+          0 0 0 1px rgba(0, 0, 0, 0.06),
+          0 30px 60px -24px rgba(180, 110, 20, 0.32),
+          0 8px 24px rgba(0, 0, 0, 0.06);
+      }
+      .preview-badge em {
+        font-style: normal;
+        color: #fcb150;
+      }
+    </style>
+
+    <!-- PostHog -->
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              (2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                }));
+            }
+            (((p = t.createElement("script")).type = "text/javascript"),
+              (p.async = !0),
+              (p.src =
+                s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") +
+                "/static/array.js"),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
+                p,
+                r,
+              ));
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                u.toString = function (t) {
+                  var e = "posthog";
+                  return (
+                    "posthog" !== a && (e += "." + a),
+                    t || (e += " (stub)"),
+                    e
+                  );
+                },
+                u.people.toString = function () {
+                  return u.toString(1) + ".people (stub)";
+                },
+                o =
+                  "capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId setPersonProperties".split(
+                    " ",
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+      posthog.init("phc_tHOy79VGp64Jj6jKMFlXHVHY5V1e7qXlGrFKZoRZRec", {
+        api_host: "https://us.i.posthog.com",
+        person_profiles: "identified_only",
+        disable_session_recording: true,
+        cookieless_mode: "always",
+      });
+    </script>
+  </head>
+
+  <body class="font-sans text-gray-900 bg-white">
+    <div>
+      <!-- Navigation -->
+      <header class="sticky top-0 z-50 bg-white">
+        <nav class="min-h-20 flex justify-center items-center px-4">
+          <div
+            class="max-w-7xl flex-1 mx-auto relative flex justify-between items-center"
+          >
+            <!-- Logo -->
+            <div class="flex items-center">
+              <a
+                href="https://www.faved.com/"
+                class="logo-shine flex items-center mr-2.5"
+              >
+                <img
+                  src="https://www.faved.com/images/icon.svg"
+                  width="32"
+                  height="32"
+                  alt="Faved Logo"
+                  class="mx-2.5"
+                />
+                <span class="text-3xl font-bold text-gold-200">Faved</span>
+              </a>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center justify-end gap-3">
+              <a
+                href="https://www.faved.com/creators"
+                class="text-black text-base leading-tight font-bold pr-2 transition-opacity duration-200 hover:text-gray-500 hover:underline"
+                >I'm A Creator</a
+              >
+              <a
+                href="https://www.faved.com/app/all/discover?mode=brands"
+                class="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-2 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
+                >Log In</a
+              >
+              <a
+                href="https://www.faved.com/onboarding/brands"
+                class="btn-gold inline-flex items-center justify-center px-6 py-2 text-base"
+                >Sign Up<svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" /></svg
+              ></a>
+              <div class="w-5"></div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+              id="m-nav-button"
+              class="md:hidden w-6 h-12 flex flex-col justify-center items-center p-0 relative"
+              aria-label="Toggle mobile menu"
+            >
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-4"></span>
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-5"></span>
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-6"></span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Mobile Menu Overlay -->
+        <div
+          id="m-nav-container"
+          class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4"
+        >
+          <div class="flex flex-col items-center gap-3">
+            <a
+              href="https://www.faved.com/creators"
+              class="w-44 text-center text-black text-base py-3 font-bold transition-opacity duration-200 hover:text-gray-500 hover:underline"
+              >I'm A Creator</a
+            >
+            <a
+              href="https://www.faved.com/app/all/discover?mode=brands"
+              class="w-44 inline-flex items-center justify-center rounded-2xl bg-white px-6 py-2 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
+              >Log In</a
+            >
+            <a
+              href="https://www.faved.com/onboarding/brands"
+              class="btn-gold w-44 inline-flex items-center justify-center px-6 py-2 text-base"
+              >Sign Up<svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" /></svg
+            ></a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- Split Hero -->
+        <section class="feature-hero">
+          <div
+            class="relative max-w-6xl mx-auto px-6 py-12 md:py-20 grid gap-12 lg:grid-cols-[1.25fr_1fr] items-center"
+          >
+            <div>
+              <p class="hero-pill">
+                <span class="live-dot"></span>
+                Feature Spotlight
+              </p>
+
+              <h1
+                class="mt-6 text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight text-black"
+              >
+                Creator workflows
+                <span class="hero-title-gold is-shimmering"
+                  >that run themselves.</span
+                >
+              </h1>
+
+              <p
+                class="mt-6 max-w-xl text-lg md:text-xl font-medium text-gray-600 leading-relaxed"
+              >
+                Stop chasing replies and reviewing every draft by hand.
+                <mark
+                  class="bg-transparent font-semibold text-gray-900 underline decoration-gold-200 decoration-2 underline-offset-4"
+                  >Launch campaigns in hours instead of weeks</mark
+                >, while keeping full control over every creator relationship.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                <a
+                  href="https://www.faved.com/onboarding/brands"
+                  class="btn-gold py-3 px-8 text-base"
+                  >Sign Up<svg
+                    class="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" /></svg
+                ></a>
+                <a
+                  href="https://calendly.com/stephen-titus/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-2xl bg-white px-8 py-3 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
+                  >Book a demo</a
+                >
+              </div>
+            </div>
+
+            <!-- Right Interactive-Style Feature Card -->
+            <div class="preview-wrap">
+              <div
+                class="preview-badge relative z-10 -mb-3 ml-4 inline-flex items-center gap-1.5 rounded-full bg-black px-3.5 py-1.5 text-xs font-bold text-white shadow-lg"
+              >
+                ⚡ Results in <em>24 hours</em>
+              </div>
+              <div class="preview-card p-6">
+                <div class="flex items-center justify-between gap-3 pb-4 border-b border-gray-100">
+                  <div class="flex items-center gap-2.5">
+                    <img
+                      src="https://www.faved.com/images/icon.svg"
+                      width="26"
+                      height="26"
+                      alt="Faved"
+                    />
+                    <div>
+                      <p class="text-sm font-bold text-gray-900 leading-tight">
+                        Q4 Launch Campaign
+                      </p>
+                      <p class="text-xs text-gray-500">Live on Faved</p>
+                    </div>
+                  </div>
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-full bg-gold-50 px-2.5 py-1 text-xs font-semibold text-amber-800"
+                  >
+                    <span class="live-dot"></span>
+                    Active
+                  </span>
+                </div>
+
+                <!-- Mini KPI Row -->
+                <div class="grid grid-cols-3 gap-3 py-4 border-b border-gray-100 text-center">
+                  <div class="rounded-xl bg-gray-50 p-2.5">
+                    <p class="text-xl font-extrabold text-gray-900">50</p>
+                    <p class="text-[11px] font-medium text-gray-500">Offers sent</p>
+                  </div>
+                  <div class="rounded-xl bg-gold-50 p-2.5">
+                    <p class="text-xl font-extrabold text-amber-700">41</p>
+                    <p class="text-[11px] font-medium text-amber-700/80">Replies</p>
+                  </div>
+                  <div class="rounded-xl bg-emerald-50 p-2.5">
+                    <p class="text-xl font-extrabold text-emerald-700">18</p>
+                    <p class="text-[11px] font-medium text-emerald-700/80">Booked</p>
+                  </div>
+                </div>
+
+                <!-- Sample Workflow Rows -->
+                <div class="mt-4 space-y-2.5">
+                  <div
+                    class="flex items-center justify-between rounded-xl border border-gray-100 px-3.5 py-2.5"
+                  >
+                    <div>
+                      <p class="text-sm font-semibold text-gray-900">
+                        Brief checks passed
+                      </p>
+                      <p class="text-xs text-gray-500">
+                        Talking points, CTA &amp; tracking link verified
+                      </p>
+                    </div>
+                    <span
+                      class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700"
+                      >Ready</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-center justify-between rounded-xl border border-gray-100 px-3.5 py-2.5"
+                  >
+                    <div>
+                      <p class="text-sm font-semibold text-gray-900">
+                        Automated follow-ups
+                      </p>
+                      <p class="text-xs text-gray-500">
+                        Reminders sent automatically until booked
+                      </p>
+                    </div>
+                    <span
+                      class="rounded-full bg-gold-50 px-2.5 py-0.5 text-xs font-bold text-amber-800"
+                      >Running</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Headline Numbers Band -->
+        <section class="bg-black py-12 md:py-16 px-6">
+          <div class="max-w-6xl mx-auto">
+            <p
+              class="text-center text-sm font-bold text-gold-200 uppercase tracking-wider mb-8 md:mb-10"
+            >
+              Trusted by brands and creators
+            </p>
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 md:divide-x divide-white/10"
+            >
+              <div class="px-6 py-6 md:py-2 text-center">
+                <p
+                  class="stat-number text-4xl md:text-5xl font-extrabold leading-none tabular-nums mb-3"
+                >
+                  40,000+
+                </p>
+                <p class="text-sm md:text-base font-medium text-gray-300">
+                  vetted creators ready to book
+                </p>
+              </div>
+              <div class="px-6 py-6 md:py-2 text-center">
+                <p
+                  class="stat-number text-4xl md:text-5xl font-extrabold leading-none tabular-nums mb-3"
+                >
+                  80%
+                </p>
+                <p class="text-sm md:text-base font-medium text-gray-300">
+                  creator response rate within 24 hours
+                </p>
+              </div>
+              <div class="px-6 py-6 md:py-2 text-center">
+                <p
+                  class="stat-number text-4xl md:text-5xl font-extrabold leading-none tabular-nums mb-3"
+                >
+                  300+
+                </p>
+                <p class="text-sm md:text-base font-medium text-gray-300">
+                  brands scaling sponsorships on Faved
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Before vs With Faved -->
+        <section class="px-6 py-14 md:py-20">
+          <div class="max-w-6xl mx-auto text-center">
+            <p
+              class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3"
+            >
+              Why teams switch
+            </p>
+            <h2
+              class="text-3xl md:text-4xl font-bold leading-tight tracking-tight text-black"
+            >
+              Less manual chasing. More live posts.
+            </h2>
+            <p
+              class="mx-auto mt-4 max-w-2xl text-base md:text-lg font-medium text-gray-600"
+            >
+              Replace brittle spreadsheets and slow email threads with one
+              automated workflow built for scale.
+            </p>
+
+            <div class="mx-auto mt-10 grid md:grid-cols-2 gap-6 text-left md:mt-12">
+              <div class="rounded-2xl border border-gray-200 p-8">
+                <p
+                  class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-6"
+                >
+                  The old way
+                </p>
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-4">
+                    <span
+                      class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                      </svg>
+                    </span>
+                    <p class="text-base font-medium text-gray-600">
+                      Sending cold emails into the void and waiting weeks for a
+                      single reply.
+                    </p>
+                  </li>
+                  <li class="flex items-start gap-4">
+                    <span
+                      class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                      </svg>
+                    </span>
+                    <p class="text-base font-medium text-gray-600">
+                      Tracking briefs, revisions, contracts, and payouts across
+                      five disconnected tools.
+                    </p>
+                  </li>
+                  <li class="flex items-start gap-4">
+                    <span
+                      class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                      </svg>
+                    </span>
+                    <p class="text-base font-medium text-gray-600">
+                      Guessing which creators drove real conversions after the
+                      campaign ends.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="rounded-2xl bg-gold-50 p-8">
+                <p
+                  class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-6"
+                >
+                  With Faved
+                </p>
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-4">
+                    <span
+                      class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-white text-gold-200"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                      </svg>
+                    </span>
+                    <p class="text-base font-medium text-gray-700">
+                      Reach vetted creators with upfront pricing and get
+                      responses inside 24 hours.
+                    </p>
+                  </li>
+                  <li class="flex items-start gap-4">
+                    <span
+                      class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-white text-gold-200"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                      </svg>
+                    </span>
+                    <p class="text-base font-medium text-gray-700">
+                      Automated follow-ups, brief checks, standard contracts,
+                      and one consolidated invoice.
+                    </p>
+                  </li>
+                  <li class="flex items-start gap-4">
+                    <span
+                      class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-white text-gold-200"
+                    >
+                      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                      </svg>
+                    </span>
+                    <p class="text-base font-medium text-gray-700">
+                      Live tracking on views, clicks, and conversions so you can
+                      rebook winners immediately.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- How It Works (3 Steps) -->
+        <section class="px-6 pb-16 md:pb-20">
+          <div class="max-w-6xl mx-auto border-t border-gray-200 pt-14">
+            <div class="text-center">
+              <p
+                class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3"
+              >
+                How it works
+              </p>
+              <h2
+                class="text-3xl md:text-4xl font-bold leading-tight tracking-tight text-black"
+              >
+                From brief to live posts in three steps.
+              </h2>
+            </div>
+
+            <div
+              class="mx-auto mt-10 max-w-6xl divide-y divide-gray-200 text-left md:mt-12 md:grid md:grid-cols-3 md:gap-x-10 md:divide-y-0"
+            >
+              <div class="flex items-start gap-4 py-5 md:py-4">
+                <span
+                  class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gold-50 text-gold-200 font-extrabold text-sm"
+                >
+                  01
+                </span>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900">
+                    Set your criteria
+                  </h3>
+                  <p class="mt-1 text-sm text-gray-600">
+                    Filter by niche, platform, audience geography, and past
+                    sponsorship fit in seconds.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 py-5 md:py-4">
+                <span
+                  class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gold-50 text-gold-200 font-extrabold text-sm"
+                >
+                  02
+                </span>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900">
+                    Launch in one click
+                  </h3>
+                  <p class="mt-1 text-sm text-gray-600">
+                    Send offers with clear deliverables and upfront pricing;
+                    Faved handles follow-ups automatically.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 py-5 md:py-4">
+                <span
+                  class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gold-50 text-gold-200 font-extrabold text-sm"
+                >
+                  03
+                </span>
+                <div>
+                  <h3 class="text-base font-bold text-gray-900">
+                    Approve &amp; track live
+                  </h3>
+                  <p class="mt-1 text-sm text-gray-600">
+                    Review drafts against your brief, go live on schedule, and
+                    measure ROI in real time.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ & CTA -->
+        <section class="px-6 pb-20">
+          <div class="max-w-6xl mx-auto">
+            <div class="border-t border-gray-200 pt-14">
+              <p
+                class="text-center text-sm font-bold text-gold-200 uppercase tracking-wider mb-3"
+              >
+                FAQ
+              </p>
+              <h2
+                class="text-center text-3xl md:text-4xl font-bold tracking-tight text-black"
+              >
+                Common questions
+              </h2>
+
+              <div class="mt-10 grid md:grid-cols-2 gap-6">
+                <div class="rounded-2xl border border-gray-200 p-6">
+                  <h3 class="text-base font-bold text-gray-900">
+                    How fast can we launch our first campaign?
+                  </h3>
+                  <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                    Most teams shortlist creators and send their first wave of
+                    offers on day one, with accepted bookings arriving inside 24
+                    hours.
+                  </p>
+                </div>
+                <div class="rounded-2xl border border-gray-200 p-6">
+                  <h3 class="text-base font-bold text-gray-900">
+                    What is the pricing?
+                  </h3>
+                  <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                    $299 per user per month plus the cost of any creator
+                    bookings you make on Faved. No hidden fees.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final CTA Card -->
+            <div
+              class="mt-14 rounded-3xl bg-black px-8 py-12 md:p-14 text-center text-white"
+            >
+              <p
+                class="text-sm font-bold text-gold-200 uppercase tracking-wider"
+              >
+                Get started today
+              </p>
+              <h2
+                class="mt-3 text-3xl md:text-4xl font-bold tracking-tight"
+              >
+                Sponsorships booked in 24 hours.
+              </h2>
+              <p class="mx-auto mt-3 max-w-xl text-base text-gray-300">
+                Join 300+ brands running fast, measurable creator programmes on
+                Faved.
+              </p>
+              <div class="mt-7 flex flex-wrap justify-center gap-3.5">
+                <a
+                  href="https://www.faved.com/onboarding/brands"
+                  class="btn-gold py-3 px-8 text-base"
+                  >Sign Up<svg
+                    class="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Section -->
+      <footer class="bg-black pt-16 pb-8">
+        <div class="max-w-screen-xl mx-auto px-6">
+          <div
+            class="grid gap-x-12 gap-y-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1.2fr_1.2fr_1.4fr_1.5fr]"
+          >
+            <!-- Column 1: Brand -->
+            <div class="pr-0">
+              <a href="https://www.faved.com/" class="inline-block h-8">
+                <span class="text-3xl font-bold text-white">Faved</span>
+              </a>
+              <div class="mt-3">
+                <p class="text-gray-300 text-base font-medium">
+                  Sponsorships in 24 hours.
+                </p>
+              </div>
+              <div class="mt-5">
+                <a
+                  href="https://www.faved.com/onboarding/brands"
+                  class="btn-gold inline-flex items-center justify-center py-2 px-8 text-base"
+                  >Sign Up<svg
+                    class="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" /></svg
+                ></a>
+              </div>
+            </div>
+
+            <!-- Column 2: Useful Links -->
+            <div>
+              <div class="text-gold-200 mb-4 text-sm font-semibold leading-7">
+                Useful links
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <a
+                  href="https://www.faved.com/terms"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Terms Of Service</a
+                >
+                <a
+                  href="https://www.faved.com/privacy"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Privacy Policy</a
+                >
+                <a
+                  href="https://www.faved.com/data-sources"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Data Sources</a
+                >
+                <a
+                  href="https://www.faved.com/blog"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Case Studies &amp; Blog</a
+                >
+                <a
+                  href="https://www.faved.com/referrals"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Referrals</a
+                >
+              </div>
+            </div>
+
+            <!-- Column 3: Features -->
+            <div>
+              <div class="text-gold-200 mb-4 text-sm font-semibold leading-7">
+                Features
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <a
+                  href="https://www.faved.com/scale-creator-outreach"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Scale Creator Outreach</a
+                >
+                <a
+                  href="https://www.faved.com/fundraise-announcements"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Fundraise Announcements</a
+                >
+                <a
+                  href="https://www.faved.com/ai-content-review"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >AI Content Review</a
+                >
+                <a
+                  href="https://www.faved.com/integrate-shopify"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Integrate Shopify</a
+                >
+              </div>
+            </div>
+
+            <!-- Column 4: Contact -->
+            <div>
+              <div class="text-gold-200 mb-4 text-sm font-semibold leading-7">
+                Contact Us
+              </div>
+              <div>
+                <p class="text-gray-400 text-sm font-medium leading-6">
+                  Faved Ltd.<br />
+                  77 Fulham Palace Road,<br />
+                  London, United Kingdom<br />
+                  W6 8AF
+                </p>
+              </div>
+            </div>
+
+            <!-- Column 5: Social/Email -->
+            <div>
+              <div class="flex flex-col gap-4">
+                <a
+                  href="https://developers.google.com/youtube/v3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Developed with YouTube"
+                  class="inline-block"
+                >
+                  <img
+                    src="https://www.faved.com/images/developed-with-youtube-sentence-case-light.png"
+                    alt="Developed with YouTube"
+                    width="700"
+                    height="250"
+                    style="
+                      width: 200px;
+                      height: auto;
+                      margin-left: -30px;
+                      margin-bottom: -20px;
+                      margin-top: -12px;
+                    "
+                  />
+                </a>
+                <div class="flex items-center gap-4">
+                  <a
+                    href="https://www.linkedin.com/company/faved"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://x.com/favedltd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X (Twitter)"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/favedltd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    class="text-gray-400 hover:text-white transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                    </svg>
+                  </a>
+                </div>
+                <a
+                  href="mailto:brands@faved.com"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >brands@faved.com</a
+                >
+                <a
+                  href="mailto:creators@faved.com"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >creators@faved.com</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Copyright -->
+          <div
+            class="flex justify-start items-center mt-12 border-t border-gray-800 pt-6"
+          >
+            <p class="text-gray-400 text-sm font-medium m-0">Copyright Faved</p>
+            <div class="w-1 h-1 bg-gold-200 rounded-full mx-2.5"></div>
+            <p class="text-gray-400 text-sm font-medium m-0">2026</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Mobile Menu Toggle Script -->
+    <script>
+      document
+        .getElementById("m-nav-button")
+        .addEventListener("click", function () {
+          const mobileMenu = document.getElementById("m-nav-container");
+          mobileMenu.classList.toggle("hidden");
+        });
+    </script>
+  </body>
+</html>

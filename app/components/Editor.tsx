@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import Editor, { OnMount } from '@monaco-editor/react';
-import { Code2, Upload, Download, ChevronLeft, ChevronRight, Share2, X, Check } from 'lucide-react';
+import { Code2, Copy, Upload, Download, ChevronLeft, ChevronRight, Share2, X, Check } from 'lucide-react';
 
 interface CodeEditorProps {
   code: string;
@@ -16,7 +16,43 @@ export default function CodeEditor({ code, onChange, isExpanded, onToggleExpand 
   const [shareUrl, setShareUrl] = useState('');
   const [isSharing, setIsSharing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedHtml, setCopiedHtml] = useState(false);
   const [existingShareId, setExistingShareId] = useState<string | null>(null);
+  const copyHtmlTimerRef = useRef<number | null>(null);
+
+  const handleCopyHtml = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedHtml(true);
+      if (copyHtmlTimerRef.current) {
+        window.clearTimeout(copyHtmlTimerRef.current);
+      }
+      copyHtmlTimerRef.current = window.setTimeout(() => {
+        setCopiedHtml(false);
+        copyHtmlTimerRef.current = null;
+      }, 2000);
+    } catch (error) {
+      console.error('Failed to copy HTML:', error);
+      alert('Failed to copy HTML to clipboard');
+    }
+  }, [code]);
+
+  // Keyboard shortcut: Alt+Shift+C copies the full HTML document
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        void handleCopyHtml();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (copyHtmlTimerRef.current) {
+        window.clearTimeout(copyHtmlTimerRef.current);
+      }
+    };
+  }, [handleCopyHtml]);
 
   const handleEditorChange = (value: string | undefined) => {
     onChange(value);
@@ -282,6 +318,18 @@ export default function CodeEditor({ code, onChange, isExpanded, onToggleExpand 
           </button>
           <div className="h-px w-4 md:h-8 md:w-px bg-white/20"></div>
           <button
+            onClick={() => void handleCopyHtml()}
+            className="p-2 hover:bg-white/20 rounded-lg transition-all backdrop-blur-sm"
+            title={copiedHtml ? 'Copied HTML!' : 'Copy HTML (Alt+Shift+C)'}
+            aria-label="Copy HTML"
+          >
+            {copiedHtml ? (
+              <Check className="w-4 h-4 text-emerald-200" />
+            ) : (
+              <Copy className="w-4 h-4 text-white" />
+            )}
+          </button>
+          <button
             onClick={handleUploadClick}
             className="p-2 hover:bg-white/20 rounded-lg transition-all backdrop-blur-sm"
             title="Upload HTML"
@@ -343,6 +391,24 @@ export default function CodeEditor({ code, onChange, isExpanded, onToggleExpand 
               <span className="text-sm font-semibold text-white tracking-wide">HTML Editor</span>
             </div>
             <div className="flex items-center gap-1">
+              <button
+                onClick={() => void handleCopyHtml()}
+                className="px-2.5 py-1.5 hover:bg-white/20 rounded-lg transition-all group backdrop-blur-sm flex items-center gap-1.5"
+                title={copiedHtml ? 'Copied HTML!' : 'Copy HTML (Alt+Shift+C)'}
+                aria-label="Copy HTML"
+              >
+                {copiedHtml ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-200" />
+                    <span className="text-xs font-medium text-emerald-100">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 text-white" />
+                    <span className="text-xs font-medium text-white/95 hidden sm:inline">Copy HTML</span>
+                  </>
+                )}
+              </button>
               <button
                 onClick={handleUploadClick}
                 className="p-2 hover:bg-white/20 rounded-lg transition-all group backdrop-blur-sm"

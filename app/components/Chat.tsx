@@ -26,8 +26,15 @@ import {
   Paperclip,
   Loader2,
   Globe,
+  Link2,
 } from 'lucide-react';
 import { DEFAULT_MODEL, MODEL_OPTIONS, type ModelKey } from '@/app/lib/models';
+import {
+  analyzeUrlsInText,
+  formatShortUrl,
+  isGoogleDocUrl,
+  type UrlMode,
+} from '@/app/lib/linkIntent';
 
 interface ImageAttachment {
   name: string;
@@ -122,6 +129,7 @@ interface ModalPreview {
   lang: string;
   code: string;
   draftAttachmentId?: string;
+  draftLink?: { id: string; url: string };
 }
 
 const DEFAULT_TEMPLATES = [
@@ -231,25 +239,6 @@ function getMentionMatch(text: string, cursorPos: number): { start: number; quer
   return { start, query };
 }
 
-function extractUrlsFromText(text: string): string[] {
-  const matches = text.match(/https?:\/\/[^\s<>()[\]"']+/gi) || [];
-  const urls: string[] = [];
-  const seen = new Set<string>();
-  for (const raw of matches) {
-    const cleaned = raw.replace(/[),.;:!?\]>'"]+$/, '');
-    try {
-      const normalized = new URL(cleaned).toString();
-      if (!seen.has(normalized)) {
-        seen.add(normalized);
-        urls.push(normalized);
-      }
-    } catch {
-      // ignore invalid URLs
-    }
-  }
-  return urls;
-}
-
 function isStandaloneUrl(text: string): string | null {
   const trimmed = text.trim();
   if (!/^https?:\/\/\S+$/i.test(trimmed)) return null;
@@ -313,7 +302,8 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [isUploadingImages, setIsUploadingImages] = useState(false);
   const [uploadingCount, setUploadingCount] = useState(0);
-  const [fetchingLinksCount, setFetchingLinksCount] = useState(0);
+  const [fetchingUrls, setFetchingUrls] = useState<string[]>([]);
+  const [urlModeOverrides, setUrlModeOverrides] = useState<Record<string, UrlMode>>({});
   const [loadingTemplateId, setLoadingTemplateId] = useState<string | null>(null);
   const [hasAssistantStarted, setHasAssistantStarted] = useState(false);
   const [streamState, setStreamState] = useState<'reading' | 'thinking' | 'streaming' | null>(null);
@@ -357,7 +347,7 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   const modelDropdownRef = useRef<HTMLDivElement>(null);
   const templatePickerRef = useRef<HTMLDivElement>(null);
   const linkPopoverRef = useRef<HTMLDivElement>(null);
-  const dismissedUrlsRef = useRef<Set<string>>(new Set());
+  const fetchingUrlsRef = useRef<Set<string>>(new Set());
   const abortControllerRef = useRef<AbortController | null>(null);
   const pendingAssistantDeltaRef = useRef<string>('');
   const flushRafRef = useRef<number | null>(null);
@@ -396,6 +386,28 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
         t.description.toLowerCase().includes(q)
     );
   }, [allTemplateCandidates, templatePickerQuery]);
+
+  const composerUrls = useMemo(
+    () =>
+      analyzeUrlsInText(input).map((item) => ({
+        ...item,
+        effectiveMode: urlModeOverrides[item.url] ?? item.recommendedMode,
+      })),
+    [input, urlModeOverrides]
+  );
+
+  const pendingComposerUrls = useMemo(
+    () =>
+      composerUrls.filter(
+        (item) =>
+          !fetchedLinks.some((link) => link.url === item.url) &&
+          !fetchingUrls.includes(item.url) &&
+          !draftFailedLinks.some((failed) => failed.url === item.url)
+      ),
+    [composerUrls, fetchedLinks, fetchingUrls, draftFailedLinks]
+  );
+
+  const fetchingLinksCount = fetchingUrls.length;
 
   // Keep ref in sync with currentCode
   useEffect(() => {
@@ -666,13 +678,23 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
         return;
       }
 
-      if (fetchedLinks.some((l) => l.url === normalized)) {
+      if (
+        fetchedLinks.some((l) => l.url === normalized) ||
+        fetchingUrlsRef.current.has(normalized)
+      ) {
         return;
       }
 
-      dismissedUrlsRef.current.delete(normalized);
+      fetchingUrlsRef.current.add(normalized);
+      setFetchingUrls((prev) => (prev.includes(normalized) ? prev : [...prev, normalized]));
+      setUrlModeOverrides((prev) => {
+        if (!(normalized in prev)) return prev;
+        const next = { ...prev };
+        delete next[normalized];
+        return next;
+      });
+      setDraftFailedLinks((prev) => prev.filter((f) => f.url !== normalized));
       setChatError(null);
-      setFetchingLinksCount((prev) => prev + 1);
 
       try {
         const attachment = await fetchUrlAttachment(normalized);
@@ -692,13 +714,14 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
         );
         setLinkNotice(formatUnreadableLinksTip([failedRef]));
       } finally {
-        setFetchingLinksCount((prev) => Math.max(0, prev - 1));
+        fetchingUrlsRef.current.delete(normalized);
+        setFetchingUrls((prev) => prev.filter((u) => u !== normalized));
       }
     },
     [fetchUrlAttachment, fetchedLinks, formatUnreadableLinksTip]
   );
 
-  // Paste handler: clipboard images, standalone URLs, + large text -> mini attachments
+  // Paste handler: clipboard images, standalone Google Docs (when empty), + large text -> mini attachments
   const handleComposerPaste = async (e: React.ClipboardEvent<HTMLTextAreaElement>) => {
     const clipboardData = e.clipboardData;
     if (!clipboardData) return;
@@ -730,10 +753,28 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     // 2. Check for standalone URL or large pasted text
     const plainText = clipboardData.getData('text/plain');
     if (plainText) {
+      const target = e.currentTarget;
+      const selectionStart = target.selectionStart ?? input.length;
+      const selectionEnd = target.selectionEnd ?? input.length;
+      const beforeSelection = input.slice(0, selectionStart);
+      const afterSelection = input.slice(selectionEnd);
+      const composerEmptyOutsideSelection =
+        beforeSelection.trim().length === 0 && afterSelection.trim().length === 0;
+
       const singleUrl = isStandaloneUrl(plainText);
       if (singleUrl) {
-        e.preventDefault();
-        await attachUrlToDraft(singleUrl);
+        // Only auto-capture standalone Google Docs pasted into an empty composer.
+        // All other URLs (e.g. Calendly/CTA replacements) and any URL pasted into
+        // existing prompt text paste normally into the textarea with a Link only / Read toggle.
+        if (
+          composerEmptyOutsideSelection &&
+          isGoogleDocUrl(singleUrl) &&
+          urlModeOverrides[singleUrl] !== 'plain'
+        ) {
+          e.preventDefault();
+          await attachUrlToDraft(singleUrl);
+          return;
+        }
         return;
       }
 
@@ -748,12 +789,23 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
         return;
       }
 
-      // Short text that includes URLs (e.g., "Use https://docs.google.com/... for copy"):
-      // let it paste normally and auto-read the URLs into attachment chips.
-      const embeddedUrls = extractUrlsFromText(plainText);
-      if (embeddedUrls.length > 0) {
-        embeddedUrls.slice(0, 3).forEach((u) => {
-          void attachUrlToDraft(u);
+      // Short text containing URLs: let it paste normally into the textarea.
+      // Auto-read Google Doc URLs when not used as link replacements; regular URLs
+      // stay editable in the textarea with live Link only / Read controls.
+      const pastedUrls = new Set(analyzeUrlsInText(plainText).map((item) => item.url));
+      const nextFullText = `${beforeSelection}${plainText}${afterSelection}`;
+      const googleDocsToAutoFetch = analyzeUrlsInText(nextFullText)
+        .filter(
+          (item) =>
+            pastedUrls.has(item.url) &&
+            item.isGoogleDoc &&
+            item.recommendedMode === 'read' &&
+            urlModeOverrides[item.url] !== 'plain'
+        )
+        .slice(0, 3);
+      if (googleDocsToAutoFetch.length > 0) {
+        googleDocsToAutoFetch.forEach((item) => {
+          void attachUrlToDraft(item.url);
         });
       }
     }
@@ -803,9 +855,51 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
   };
 
   const removeFetchedLink = (id: string, url: string) => {
-    dismissedUrlsRef.current.add(url);
+    setUrlModeOverrides((prev) => ({ ...prev, [url]: 'plain' }));
     setFetchedLinks((prev) => prev.filter((link) => link.id !== id));
   };
+
+  const setUrlAsPlain = (url: string) => {
+    setUrlModeOverrides((prev) => ({ ...prev, [url]: 'plain' }));
+    setDraftFailedLinks((prev) => prev.filter((f) => f.url !== url));
+  };
+
+  const convertFetchedLinkToPlain = useCallback((id: string, url: string) => {
+    setFetchedLinks((prev) => prev.filter((link) => link.id !== id));
+    setUrlModeOverrides((prev) => ({ ...prev, [url]: 'plain' }));
+    setInput((prev) => {
+      const existing = analyzeUrlsInText(prev);
+      if (existing.some((item) => item.url === url)) return prev;
+      if (!prev.trim()) return url;
+      const separator = /\s$/.test(prev) ? '' : ' ';
+      return `${prev}${separator}${url}`;
+    });
+    textareaRef.current?.focus();
+  }, []);
+
+  const useFailedLinksAsPlain = useCallback(() => {
+    if (draftFailedLinks.length === 0) return;
+    const failedUrls = draftFailedLinks.map((f) => f.url);
+    setUrlModeOverrides((prev) => {
+      const next = { ...prev };
+      failedUrls.forEach((u) => {
+        next[u] = 'plain';
+      });
+      return next;
+    });
+    setInput((prev) => {
+      const existing = new Set(analyzeUrlsInText(prev).map((item) => item.url));
+      const toInsert = failedUrls.filter((u) => !existing.has(u));
+      if (toInsert.length === 0) return prev;
+      const joined = toInsert.join(' ');
+      if (!prev.trim()) return joined;
+      const separator = /\s$/.test(prev) ? '' : ' ';
+      return `${prev}${separator}${joined}`;
+    });
+    setDraftFailedLinks([]);
+    setLinkNotice(null);
+    textareaRef.current?.focus();
+  }, [draftFailedLinks]);
 
   // Fetch template HTML content (cached)
   const fetchTemplateContent = useCallback(async (candidate: TemplateCandidate): Promise<string> => {
@@ -1103,7 +1197,7 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     const userTemplates = [...referencedTemplates];
     const userLinks = [...fetchedLinks];
     const userFailedLinks: FailedUrlRef[] = [...draftFailedLinks];
-    const dismissedUrls = new Set(dismissedUrlsRef.current);
+    const currentComposerUrls = [...composerUrls];
 
     setInput('');
     setUploadedImages([]);
@@ -1111,8 +1205,8 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     setReferencedTemplates([]);
     setFetchedLinks([]);
     setDraftFailedLinks([]);
+    setUrlModeOverrides({});
     setLinkNotice(null);
-    dismissedUrlsRef.current.clear();
     setShowTemplatePicker(false);
     setShowLinkInput(false);
     setMentionRange(null);
@@ -1125,14 +1219,15 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
       textareaRef.current.style.overflowY = 'hidden';
     }
 
-    // Automatically read any unattached public URLs typed in the message
-    const urlsToAutoFetch = extractUrlsFromText(userInput)
+    // Automatically read only URLs intended to be read (skipping plain/replacement links)
+    const urlsToAutoFetch = currentComposerUrls
       .filter(
-        (u) =>
-          !userLinks.some((existing) => existing.url === u) &&
-          !userFailedLinks.some((existing) => existing.url === u) &&
-          !dismissedUrls.has(u)
+        (item) =>
+          item.effectiveMode === 'read' &&
+          !userLinks.some((existing) => existing.url === item.url) &&
+          !userFailedLinks.some((existing) => existing.url === item.url)
       )
+      .map((item) => item.url)
       .slice(0, 3);
 
     if (urlsToAutoFetch.length > 0) {
@@ -1355,6 +1450,7 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
     pastedAttachments.length > 0 ||
     referencedTemplates.length > 0 ||
     fetchedLinks.length > 0 ||
+    pendingComposerUrls.length > 0 ||
     isUploadingImages ||
     fetchingLinksCount > 0 ||
     Boolean(loadingTemplateId);
@@ -2069,10 +2165,36 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
               className="mb-2 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 shadow-xs"
             >
               <ImagePlus className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
-              <span className="flex-1 leading-relaxed break-all">{linkNotice}</span>
+              <div className="flex-1 min-w-0">
+                <span className="leading-relaxed break-all">{linkNotice}</span>
+                {draftFailedLinks.length > 0 && (
+                  <div className="mt-1.5">
+                    <button
+                      type="button"
+                      onClick={useFailedLinksAsPlain}
+                      className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-amber-900 border border-amber-300 hover:bg-amber-100 transition-colors"
+                    >
+                      <Link2 className="w-3 h-3" />
+                      <span>Use as plain link instead</span>
+                    </button>
+                  </div>
+                )}
+              </div>
               <button
                 type="button"
-                onClick={() => setLinkNotice(null)}
+                onClick={() => {
+                  setLinkNotice(null);
+                  if (draftFailedLinks.length > 0) {
+                    setUrlModeOverrides((prev) => {
+                      const next = { ...prev };
+                      draftFailedLinks.forEach((f) => {
+                        next[f.url] = 'plain';
+                      });
+                      return next;
+                    });
+                    setDraftFailedLinks([]);
+                  }
+                }}
                 className="p-0.5 text-amber-500 hover:text-amber-800 rounded"
                 aria-label="Dismiss tip"
               >
@@ -2135,7 +2257,7 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                 {fetchedLinks.map((link) => (
                   <div
                     key={link.id}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 pl-2 pr-1 py-1 text-xs"
+                    className="inline-flex items-center gap-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 pl-2 pr-1 py-1 text-xs max-w-full"
                   >
                     <button
                       type="button"
@@ -2144,9 +2266,10 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                           title: link.title,
                           lang: link.kind === 'google-doc' ? 'google doc' : 'webpage',
                           code: formatUrlAttachmentPreview(link),
+                          draftLink: { id: link.id, url: link.url },
                         })
                       }
-                      className="inline-flex items-center gap-1.5 text-left hover:underline"
+                      className="inline-flex items-center gap-1.5 text-left hover:underline min-w-0"
                       title="Click to inspect fetched doc & linked pages"
                     >
                       {link.kind === 'google-doc' ? (
@@ -2156,15 +2279,24 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                       )}
                       <span className="font-medium max-w-[130px] truncate">{link.title}</span>
                       {link.linkedPages.length > 0 && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 font-semibold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 font-semibold shrink-0">
                           +{link.linkedPages.length} {link.linkedPages.length === 1 ? 'link' : 'links'}
                         </span>
                       )}
                     </button>
                     <button
                       type="button"
+                      onClick={() => convertFetchedLinkToPlain(link.id, link.url)}
+                      className="p-0.5 text-sky-500 hover:text-sky-800 rounded shrink-0"
+                      title="Use as plain link in text box instead of reading page"
+                      aria-label={`Use ${link.title} as plain link`}
+                    >
+                      <Link2 className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => removeFetchedLink(link.id, link.url)}
-                      className="p-0.5 text-sky-400 hover:text-sky-700 rounded"
+                      className="p-0.5 text-sky-400 hover:text-sky-700 rounded shrink-0"
                       aria-label={`Remove ${link.title}`}
                     >
                       <X className="w-3 h-3" />
@@ -2178,6 +2310,64 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                     <span>Reading link &amp; references…</span>
                   </div>
                 )}
+
+                {/* Pending URLs detected in composer text: toggle between Plain link and Read */}
+                {pendingComposerUrls.slice(0, 4).map((item) => {
+                  const shortLabel = formatShortUrl(item.url);
+                  const isPlain = item.effectiveMode === 'plain';
+                  return (
+                    <div
+                      key={item.url}
+                      className={`inline-flex items-center gap-1.5 rounded-lg border pl-2 pr-1.5 py-1 text-xs max-w-full ${
+                        isPlain
+                          ? 'bg-slate-100 border-slate-200 text-slate-700'
+                          : 'bg-sky-50/80 border-sky-200 text-sky-900'
+                      }`}
+                    >
+                      {isPlain ? (
+                        <>
+                          <Link2 className="w-3 h-3 text-slate-500 shrink-0" />
+                          <span
+                            className="font-medium max-w-[130px] truncate"
+                            title={`${item.url} — will be sent as a plain link without reading`}
+                          >
+                            {shortLabel}
+                          </span>
+                          <span className="text-[10px] text-slate-500 shrink-0">Link only</span>
+                          <button
+                            type="button"
+                            onClick={() => void attachUrlToDraft(item.url)}
+                            className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white hover:bg-sky-50 text-sky-700 border border-slate-200 hover:border-sky-300 transition-colors shrink-0"
+                            title="Read this page's content for context instead of treating as a plain link"
+                          >
+                            Read
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => void attachUrlToDraft(item.url)}
+                            className="inline-flex items-center gap-1 hover:underline min-w-0"
+                            title={`Will read ${item.url} on send — click to read now`}
+                          >
+                            <Globe className="w-3 h-3 text-sky-600 shrink-0" />
+                            <span className="font-medium max-w-[125px] truncate">{shortLabel}</span>
+                            <span className="text-[10px] text-sky-600 shrink-0">· Read</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setUrlAsPlain(item.url)}
+                            className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/85 hover:bg-white text-slate-600 hover:text-slate-900 border border-sky-200/80 transition-colors shrink-0"
+                            title="Don't read this page — send as a plain link (e.g. for link replacement)"
+                          >
+                            Link only
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
 
                 {/* Large Pasted Text Mini Attachments */}
                 {pastedAttachments.map((att) => (
@@ -2453,6 +2643,21 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
                     className="px-3 py-1.5 text-xs font-medium text-purple-700 bg-purple-50 border border-purple-200 rounded-lg hover:bg-purple-100 transition-colors"
                   >
                     Move into text box
+                  </button>
+                )}
+                {modalPreview.draftLink && (
+                  <button
+                    onClick={() => {
+                      const targetLink = modalPreview.draftLink;
+                      if (targetLink) {
+                        convertFetchedLinkToPlain(targetLink.id, targetLink.url);
+                      }
+                      setModalPreview(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition-colors"
+                  >
+                    <Link2 className="w-3.5 h-3.5" />
+                    <span>Use as plain link</span>
                   </button>
                 )}
               </div>

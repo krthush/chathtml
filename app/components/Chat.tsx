@@ -160,7 +160,7 @@ const DEFAULT_TEMPLATES = [
   {
     name: 'Feature: Product Page',
     file: 'feature-page.html',
-    description: 'Split hero with preview card & comparison',
+    description: 'Split hero, mock cards, walkthrough & FAQ',
     isDefault: true,
   },
   {

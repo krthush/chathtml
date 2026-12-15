@@ -1,5 +1,6 @@
 import { lookup } from 'node:dns/promises';
 import net from 'node:net';
+import { isNonReadableLinkUrl } from './linkIntent';
 
 export interface LinkedPageSummary {
   url: string;
@@ -470,6 +471,7 @@ function extractOutboundUrls(
     const host = resolved.hostname.toLowerCase();
     if (IGNORED_LINK_HOSTS.has(host)) return;
     if (NON_PAGE_EXTENSIONS.test(resolved.pathname)) return;
+    if (isNonReadableLinkUrl(resolved.toString())) return;
 
     // Skip same URL or same-doc anchor links
     if (sourceParsed) {

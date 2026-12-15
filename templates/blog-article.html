@@ -263,27 +263,36 @@
           }),
           (e.__SV = 1));
       })(document, window.posthog || []);
-      posthog.init("phc_tHOy79VGp64Jj6jKMFlXHVHY5V1e7qXlGrFKZoRZRec", {
-        api_host: "https://us.i.posthog.com",
-        person_profiles: "identified_only",
-        disable_session_recording: true,
-        cookieless_mode: "always",
-      });
+      // The /privacy analytics switch: once it is off, PostHog never starts here.
+      var favedAnalyticsOff = false;
+      try {
+        favedAnalyticsOff = localStorage.getItem("faved-analytics-off") === "1";
+      } catch (e) {}
+      if (!favedAnalyticsOff)
+        posthog.init("phc_tHOy79VGp64Jj6jKMFlXHVHY5V1e7qXlGrFKZoRZRec", {
+          api_host: "https://us.i.posthog.com",
+          person_profiles: "identified_only",
+          disable_session_recording: true,
+          cookieless_mode: "always",
+        });
     </script>
   </head>
 
   <body class="font-sans text-gray-900 bg-white">
     <div>
-      <!-- Navigation -->
-      <header class="sticky top-0 z-50 bg-white">
+      <!-- Navigation (Product & Case Studies desktop mega-menus + mobile menu) -->
+      <header class="group/header sticky top-0 z-50 bg-white">
+        <!-- Dims the page under an open menu -->
+        <div
+          data-nav-backdrop
+          class="pointer-events-none absolute inset-x-0 top-full h-screen bg-black/40 opacity-0 transition-opacity duration-200 group-data-[menu]/header:pointer-events-auto group-data-[menu]/header:opacity-100 motion-reduce:transition-none"
+        ></div>
         <nav class="min-h-20 flex justify-center items-center px-4">
-          <div
-            class="max-w-7xl flex-1 mx-auto relative flex justify-between items-center"
-          >
-            <!-- Logo -->
+          <div class="max-w-7xl flex-1 mx-auto flex justify-between items-center">
             <div class="flex items-center">
+              <!-- Logo -->
               <a
-                href="https://www.faved.com/"
+                href="https://www.faved.com"
                 class="logo-shine flex items-center mr-2.5"
               >
                 <img
@@ -295,13 +304,341 @@
                 />
                 <span class="text-3xl font-bold text-gold-200">Faved</span>
               </a>
+
+              <!-- Desktop Menus -->
+              <div class="hidden md:flex items-center lg:ml-4">
+                <div class="group/nav" data-nav-dropdown>
+                  <button
+                    type="button"
+                    data-nav-trigger
+                    aria-expanded="false"
+                    aria-controls="nav-product"
+                    class="flex h-20 items-center px-1"
+                  >
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-base font-bold text-black transition-colors group-hover/nav:bg-gray-100 group-data-[open]/nav:bg-gray-100"
+                    >
+                      Product
+                      <svg
+                        class="h-4 w-4 text-gray-500 transition-transform duration-200 group-data-[open]/nav:rotate-180 motion-reduce:transition-none"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  <div
+                    id="nav-product"
+                    class="pointer-events-none invisible absolute inset-x-0 top-full z-10 max-h-[calc(100vh-5rem)] supports-[height:100dvh]:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-gray-100 bg-white opacity-0 shadow-xl transition-[opacity,visibility] duration-150 group-data-[open]/nav:pointer-events-auto group-data-[open]/nav:visible group-data-[open]/nav:opacity-100 motion-reduce:transition-none"
+                  >
+                    <div class="px-4">
+                      <div
+                        class="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_17rem] gap-8 py-6 pr-5 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12 lg:py-8"
+                      >
+                        <div class="grid content-start gap-1">
+                          <a
+                            href="https://www.faved.com/see-creators"
+                            class="group/item -mx-1.5 flex items-center gap-4 rounded-2xl px-4 py-4 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-[1.625rem] leading-none group-hover/item:bg-white group-focus-visible/item:bg-white"
+                              aria-hidden="true"
+                              >👀</span
+                            >
+                            <span class="min-w-0">
+                              <span
+                                class="block text-balance text-xl font-bold tracking-tight text-black lg:text-2xl"
+                                >See creators&rsquo; real prices</span
+                              >
+                              <span
+                                class="mt-1 block text-pretty text-base font-medium text-gray-500"
+                                >High converters in 500+ niches, priced and
+                                ready to book.</span
+                              >
+                            </span>
+                          </a>
+                          <a
+                            href="https://www.faved.com/scale-creator-outreach"
+                            class="group/item -mx-1.5 flex items-center gap-4 rounded-2xl px-4 py-4 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-[1.625rem] leading-none group-hover/item:bg-white group-focus-visible/item:bg-white"
+                              aria-hidden="true"
+                              >🚀</span
+                            >
+                            <span class="min-w-0">
+                              <span
+                                class="block text-balance text-xl font-bold tracking-tight text-black lg:text-2xl"
+                                >Skip outreach &amp; scale campaigns</span
+                              >
+                              <span
+                                class="mt-1 block text-pretty text-base font-medium text-gray-500"
+                                >Send 100s of offers in seconds. The follow-ups
+                                send themselves.</span
+                              >
+                            </span>
+                          </a>
+                          <a
+                            href="https://www.faved.com/reporting-and-roi"
+                            class="group/item -mx-1.5 flex items-center gap-4 rounded-2xl px-4 py-4 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-[1.625rem] leading-none group-hover/item:bg-white group-focus-visible/item:bg-white"
+                              aria-hidden="true"
+                              >📈</span
+                            >
+                            <span class="min-w-0">
+                              <span
+                                class="block text-balance text-xl font-bold tracking-tight text-black lg:text-2xl"
+                                >End-to-end reporting &amp; ROI
+                                optimization</span
+                              >
+                              <span
+                                class="mt-1 block text-pretty text-base font-medium text-gray-500"
+                                >Views, clicks and conversions per creator,
+                                updated daily.</span
+                              >
+                            </span>
+                          </a>
+                          <a
+                            href="https://www.faved.com/fundraise-announcements"
+                            class="group/item -mx-1.5 flex items-center gap-4 rounded-2xl px-4 py-4 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-[1.625rem] leading-none group-hover/item:bg-white group-focus-visible/item:bg-white"
+                              aria-hidden="true"
+                              >📣</span
+                            >
+                            <span class="min-w-0">
+                              <span
+                                class="block text-balance text-xl font-bold tracking-tight text-black lg:text-2xl"
+                                >Announce fundraises</span
+                              >
+                              <span
+                                class="mt-1 block text-pretty text-base font-medium text-gray-500"
+                                >Creators post your raise on LinkedIn and X,
+                                live in a day.</span
+                              >
+                            </span>
+                          </a>
+                        </div>
+                        <div class="border-l border-gray-200 pl-5 lg:pl-9">
+                          <a
+                            href="https://www.faved.com/#campaign-management"
+                            class="block rounded-3xl p-3 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="block rounded-2xl bg-gold-50 px-6 pb-9 pt-6"
+                            >
+                              <img
+                                src="https://www.faved.com/images/landing/menu-campaign.webp"
+                                width="760"
+                                height="662"
+                                alt=""
+                                loading="lazy"
+                                class="mx-auto block h-auto w-full max-w-[16rem] [filter:drop-shadow(0_14px_20px_rgba(180,110,20,0.22))_drop-shadow(0_2px_6px_rgba(0,0,0,0.06))]"
+                              />
+                            </span>
+                            <span
+                              class="mt-4 block px-1 text-xl font-bold tracking-tight text-black"
+                              >Full campaign management</span
+                            >
+                            <span
+                              class="mt-1 block px-1 text-base font-medium text-gray-500"
+                              >From the first offer to the final payment, in one
+                              place.</span
+                            >
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="group/nav" data-nav-dropdown>
+                  <button
+                    type="button"
+                    data-nav-trigger
+                    aria-expanded="false"
+                    aria-controls="nav-case-studies"
+                    class="flex h-20 items-center px-1"
+                  >
+                    <span
+                      class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-base font-bold text-black transition-colors group-hover/nav:bg-gray-100 group-data-[open]/nav:bg-gray-100"
+                    >
+                      Case Studies
+                      <svg
+                        class="h-4 w-4 text-gray-500 transition-transform duration-200 group-data-[open]/nav:rotate-180 motion-reduce:transition-none"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  <div
+                    id="nav-case-studies"
+                    class="pointer-events-none invisible absolute inset-x-0 top-full z-10 max-h-[calc(100vh-5rem)] supports-[height:100dvh]:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-gray-100 bg-white opacity-0 shadow-xl transition-[opacity,visibility] duration-150 group-data-[open]/nav:pointer-events-auto group-data-[open]/nav:visible group-data-[open]/nav:opacity-100 motion-reduce:transition-none"
+                  >
+                    <div class="flex min-h-full flex-col px-4">
+                      <div
+                        class="mx-auto flex w-full max-w-7xl flex-1 flex-col py-6 pr-5 lg:py-8"
+                      >
+                        <div
+                          class="-ml-0.5 grid flex-1 grid-cols-4 grid-rows-[1fr_auto_auto] gap-x-1 lg:gap-x-3"
+                        >
+                          <a
+                            href="https://www.faved.com/#lumaai"
+                            data-case-modal="lumaai"
+                            class="row-span-3 grid grid-rows-subgrid rounded-3xl p-3 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex aspect-[16/9] w-full items-center justify-center self-stretch rounded-2xl border border-gray-200 bg-white"
+                            >
+                              <img
+                                src="https://www.faved.com/images/landing/lumaai.webp"
+                                width="288"
+                                height="62"
+                                alt=""
+                                loading="lazy"
+                                class="h-auto w-1/2 max-w-[7.5rem]"
+                              />
+                            </span>
+                            <span
+                              class="mt-4 block px-1 text-lg font-bold tracking-tight text-black lg:text-xl"
+                              >Luma</span
+                            >
+                            <span
+                              class="mt-1 block px-1 text-sm font-medium text-gray-500 lg:text-base"
+                              >1,000+ posts, sub $10 cost per click.</span
+                            >
+                          </a>
+                          <a
+                            href="https://www.faved.com/#skillshare"
+                            data-case-modal="skillshare"
+                            class="row-span-3 grid grid-rows-subgrid rounded-3xl p-3 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex aspect-[16/9] w-full items-center justify-center self-stretch rounded-2xl border border-gray-200 bg-white"
+                            >
+                              <img
+                                src="https://www.faved.com/images/landing/Skillshare.webp"
+                                width="288"
+                                height="155"
+                                alt=""
+                                loading="lazy"
+                                class="h-auto w-1/2 max-w-[7.5rem]"
+                              />
+                            </span>
+                            <span
+                              class="mt-4 block px-1 text-lg font-bold tracking-tight text-black lg:text-xl"
+                              >Skillshare</span
+                            >
+                            <span
+                              class="mt-1 block px-1 text-sm font-medium text-gray-500 lg:text-base"
+                              >600+ campaigns, $16 CPM.</span
+                            >
+                          </a>
+                          <a
+                            href="https://www.faved.com/#milanote"
+                            data-case-modal="milanote"
+                            class="row-span-3 grid grid-rows-subgrid rounded-3xl p-3 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex aspect-[16/9] w-full items-center justify-center self-stretch rounded-2xl border border-gray-200 bg-white"
+                            >
+                              <img
+                                src="https://www.faved.com/images/landing/milanote.webp"
+                                width="288"
+                                height="74"
+                                alt=""
+                                loading="lazy"
+                                class="h-auto w-1/2 max-w-[7.5rem]"
+                              />
+                            </span>
+                            <span
+                              class="mt-4 block px-1 text-lg font-bold tracking-tight text-black lg:text-xl"
+                              >Milanote</span
+                            >
+                            <span
+                              class="mt-1 block px-1 text-sm font-medium text-gray-500 lg:text-base"
+                              >100m+ views, 500+ campaigns.</span
+                            >
+                          </a>
+                          <a
+                            href="https://www.faved.com/#pocketfm"
+                            data-case-modal="pocketfm"
+                            class="row-span-3 grid grid-rows-subgrid rounded-3xl p-3 no-underline hover:bg-gray-100 focus-visible:bg-gray-100"
+                          >
+                            <span
+                              class="flex aspect-[16/9] w-full items-center justify-center self-stretch rounded-2xl border border-gray-200 bg-white"
+                            >
+                              <img
+                                src="https://www.faved.com/images/landing/pocketfm.webp"
+                                width="184"
+                                height="56"
+                                alt=""
+                                loading="lazy"
+                                class="h-auto w-1/2 max-w-[7.5rem]"
+                              />
+                            </span>
+                            <span
+                              class="mt-4 block px-1 text-lg font-bold tracking-tight text-black lg:text-xl"
+                              >Pocket FM</span
+                            >
+                            <span
+                              class="mt-1 block px-1 text-sm font-medium text-gray-500 lg:text-base"
+                              >$400M ARR, an industry conversation.</span
+                            >
+                          </a>
+                        </div>
+                        <div
+                          class="ml-2.5 mr-3 mt-5 flex items-center justify-between gap-8 border-t border-gray-200 pt-6"
+                        >
+                          <p
+                            class="text-base font-medium text-gray-500 lg:text-lg"
+                          >
+                            and
+                            <span class="font-bold text-black"
+                              >300+ more brands</span
+                            >
+                            scaling campaigns with Faved
+                          </p>
+                          <div
+                            class="flex flex-shrink-0 items-center gap-7 lg:gap-9"
+                            aria-hidden="true"
+                          >
+                            <img src="https://www.faved.com/images/landing/ag1.webp" width="171" height="96" alt="" loading="lazy" class="h-9 w-auto object-contain opacity-60 grayscale" />
+                            <img src="https://www.faved.com/images/landing/expressvpn.webp" width="291" height="56" alt="" loading="lazy" class="h-5 w-auto object-contain opacity-60 grayscale" />
+                            <img src="https://www.faved.com/images/landing/HelloFresh_Logo_2020.webp" width="197" height="64" alt="" loading="lazy" class="h-8 w-auto object-contain opacity-60 grayscale" />
+                            <img src="https://www.faved.com/images/landing/opera.webp" width="180" height="66" alt="" loading="lazy" class="h-7 w-auto object-contain opacity-60 grayscale hidden lg:block" />
+                            <img src="https://www.faved.com/images/landing/gamma.webp" width="269" height="64" alt="" loading="lazy" class="h-6 w-auto object-contain opacity-60 grayscale hidden lg:block" />
+                            <img src="https://www.faved.com/images/landing/morningbrew.webp" width="256" height="64" alt="" loading="lazy" class="h-6 w-auto object-contain opacity-60 grayscale hidden xl:block" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Desktop Nav -->
+            <!-- Desktop Right Nav -->
             <div class="hidden md:flex items-center justify-end gap-3">
               <a
                 href="https://www.faved.com/creators"
-                class="text-black text-base leading-tight font-bold pr-2 transition-opacity duration-200 hover:text-gray-500 hover:underline"
+                class="hidden lg:block text-black text-base leading-tight font-bold pr-2 transition-opacity duration-200 hover:text-gray-500 hover:underline"
                 >I'm A Creator</a
               >
               <a
@@ -312,31 +649,23 @@
               <a
                 href="https://www.faved.com/onboarding/brands"
                 class="btn-gold inline-flex items-center justify-center px-6 py-2 text-base"
-                >Sign Up<svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m13 6 6 6-6 6" /></svg
+                >Sign Up<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg
               ></a>
               <div class="w-5"></div>
             </div>
 
             <!-- Mobile Menu Button -->
             <button
+              type="button"
               id="m-nav-button"
-              class="md:hidden w-6 h-12 flex flex-col justify-center items-center p-0 relative"
+              class="group/menu md:hidden -mr-3 w-12 h-12 flex flex-col justify-center items-center p-0 relative"
               aria-label="Toggle mobile menu"
+              aria-expanded="false"
+              aria-controls="m-nav-container"
             >
-              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-4"></span>
-              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-5"></span>
-              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute top-6"></span>
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute left-3 top-4 transition-transform duration-200 group-aria-expanded/menu:translate-y-1 group-aria-expanded/menu:rotate-45 motion-reduce:transition-none"></span>
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute left-3 top-5 transition-opacity duration-200 group-aria-expanded/menu:opacity-0 motion-reduce:transition-none"></span>
+              <span class="w-6 h-0.5 bg-gray-900 rounded-sm absolute left-3 top-6 transition-transform duration-200 group-aria-expanded/menu:-translate-y-1 group-aria-expanded/menu:-rotate-45 motion-reduce:transition-none"></span>
             </button>
           </div>
         </nav>
@@ -344,35 +673,129 @@
         <!-- Mobile Menu Overlay -->
         <div
           id="m-nav-container"
-          class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4"
+          class="hidden md:hidden absolute inset-x-0 top-full z-10 max-h-[calc(100vh-5rem)] supports-[height:100dvh]:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-white border-t border-gray-100 px-3 pb-6 shadow-xl"
         >
-          <div class="flex flex-col items-center gap-3">
+          <div class="mx-auto max-w-md">
+            <p class="px-3 pt-5 text-sm font-semibold text-gray-500">Product</p>
+            <div class="mt-1 grid grid-cols-1">
+              <a
+                href="https://www.faved.com/see-creators"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-xl leading-none" aria-hidden="true">👀</span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">See creators&rsquo; real prices</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">500+ niches, priced to book</span>
+                </span>
+              </a>
+              <a
+                href="https://www.faved.com/scale-creator-outreach"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-xl leading-none" aria-hidden="true">🚀</span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">Skip outreach &amp; scale campaigns</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">100s of offers in seconds</span>
+                </span>
+              </a>
+              <a
+                href="https://www.faved.com/reporting-and-roi"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-xl leading-none" aria-hidden="true">📈</span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">End-to-end reporting &amp; ROI optimization</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">Daily results per creator</span>
+                </span>
+              </a>
+              <a
+                href="https://www.faved.com/fundraise-announcements"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-xl leading-none" aria-hidden="true">📣</span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">Announce fundraises</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">Live on LinkedIn and X in a day</span>
+                </span>
+              </a>
+            </div>
+            <p class="mx-3 mt-3 border-t border-gray-100 pt-5 text-sm font-semibold text-gray-500">
+              Case studies
+            </p>
+            <div class="mt-1 grid grid-cols-1">
+              <a
+                href="https://www.faved.com/#lumaai"
+                data-case-modal="lumaai"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white">
+                  <img src="https://www.faved.com/images/landing/lumaai.webp" width="288" height="62" alt="" loading="lazy" class="h-auto w-11" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">Luma</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">1,000+ posts, sub $10 cost per click</span>
+                </span>
+              </a>
+              <a
+                href="https://www.faved.com/#skillshare"
+                data-case-modal="skillshare"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white">
+                  <img src="https://www.faved.com/images/landing/Skillshare.webp" width="288" height="155" alt="" loading="lazy" class="h-auto w-11" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">Skillshare</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">600+ campaigns, $16 CPM</span>
+                </span>
+              </a>
+              <a
+                href="https://www.faved.com/#milanote"
+                data-case-modal="milanote"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white">
+                  <img src="https://www.faved.com/images/landing/milanote.webp" width="288" height="74" alt="" loading="lazy" class="h-auto w-11" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">Milanote</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">100m+ views, 500+ campaigns</span>
+                </span>
+              </a>
+              <a
+                href="https://www.faved.com/#pocketfm"
+                data-case-modal="pocketfm"
+                class="flex items-center gap-3 rounded-2xl px-3 py-2 no-underline active:bg-gray-100"
+              >
+                <span class="flex h-11 w-16 flex-shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white">
+                  <img src="https://www.faved.com/images/landing/pocketfm.webp" width="184" height="56" alt="" loading="lazy" class="h-auto w-11" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-balance text-base font-bold text-black">Pocket FM</span>
+                  <span class="block truncate text-sm font-medium text-gray-500">$400M ARR, an industry conversation</span>
+                </span>
+              </a>
+              <p class="text-balance px-3 pt-2 text-sm font-medium text-gray-500">
+                and <span class="font-bold text-black">300+ more brands</span> scaling campaigns with Faved
+              </p>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-3 px-3">
+              <a
+                href="https://www.faved.com/app/all/discover?mode=brands"
+                class="inline-flex items-center justify-center rounded-2xl bg-white px-4 py-2 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
+                >Log In</a
+              >
+              <a
+                href="https://www.faved.com/onboarding/brands"
+                class="btn-gold inline-flex items-center justify-center px-4 py-2 text-base"
+                >Sign Up<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg
+              ></a>
+            </div>
             <a
               href="https://www.faved.com/creators"
-              class="w-44 text-center text-black text-base py-3 font-bold transition-opacity duration-200 hover:text-gray-500 hover:underline"
+              class="mt-4 block text-center text-base font-bold text-black hover:text-gray-500 hover:underline"
               >I'm A Creator</a
             >
-            <a
-              href="https://www.faved.com/app/all/discover?mode=brands"
-              class="w-44 inline-flex items-center justify-center rounded-2xl bg-white px-6 py-2 text-base font-bold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 no-underline transition-all hover:bg-gray-50"
-              >Log In</a
-            >
-            <a
-              href="https://www.faved.com/onboarding/brands"
-              class="btn-gold w-44 inline-flex items-center justify-center px-6 py-2 text-base"
-              >Sign Up<svg
-                class="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" /></svg
-            ></a>
           </div>
         </div>
       </header>
@@ -591,7 +1014,7 @@
               </a>
               <div class="mt-3">
                 <p class="text-gray-300 text-base font-medium">
-                  Sponsorships in 24 hours.
+                  Influencer campaigns in 24 hrs.
                 </p>
               </div>
               <div class="mt-5">
@@ -648,21 +1071,26 @@
               </div>
             </div>
 
-            <!-- Column 3: Features -->
+            <!-- Column 3: Product -->
             <div>
               <div class="text-gold-200 mb-4 text-sm font-semibold leading-7">
-                Features
+                Product
               </div>
               <div class="flex flex-col gap-2.5">
                 <a
-                  href="https://www.faved.com/scale-creator-outreach"
+                  href="https://www.faved.com/see-creators"
                   class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
-                  >Scale Creator Outreach</a
+                  >See Creators&rsquo; Prices</a
                 >
                 <a
-                  href="https://www.faved.com/fundraise-announcements"
+                  href="https://www.faved.com/scale-creator-outreach"
                   class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
-                  >Fundraise Announcements</a
+                  >Scale Campaigns</a
+                >
+                <a
+                  href="https://www.faved.com/reporting-and-roi"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Reporting &amp; ROI</a
                 >
                 <a
                   href="https://www.faved.com/ai-content-review"
@@ -673,6 +1101,11 @@
                   href="https://www.faved.com/integrate-shopify"
                   class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
                   >Integrate Shopify</a
+                >
+                <a
+                  href="https://www.faved.com/fundraise-announcements"
+                  class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors"
+                  >Fundraise Announcements</a
                 >
               </div>
             </div>
@@ -777,14 +1210,276 @@
       </footer>
     </div>
 
-    <!-- Mobile Menu Toggle Script -->
+    <!-- Header Menus (site-nav.js inline: desktop mega-menus + equal height + mobile menu) -->
     <script>
-      document
-        .getElementById("m-nav-button")
-        .addEventListener("click", function () {
-          const mobileMenu = document.getElementById("m-nav-container");
-          mobileMenu.classList.toggle("hidden");
+      (function () {
+        const header = document.querySelector("header");
+        const menuButton = document.getElementById("m-nav-button");
+        const menu = document.getElementById("m-nav-container");
+        if (!header || !menuButton || !menu) return;
+        const dropdowns = Array.from(header.querySelectorAll("[data-nav-dropdown]"));
+        const triggerOf = (dropdown) => dropdown.querySelector("[data-nav-trigger]");
+        let hoverTimer = null;
+        let hoverOpened = null;
+
+        const isOpen = (dropdown) => dropdown.hasAttribute("data-open");
+        const isMenuOpen = () => !menu.classList.contains("hidden");
+
+        function syncHeader() {
+          header.toggleAttribute("data-menu", dropdowns.some(isOpen) || isMenuOpen());
+        }
+
+        function showOnly(target, byHover = false) {
+          hoverOpened = byHover ? target : null;
+          dropdowns.forEach((dropdown) => {
+            const open = dropdown === target;
+            dropdown.toggleAttribute("data-open", open);
+            triggerOf(dropdown).setAttribute("aria-expanded", String(open));
+          });
+          syncHeader();
+        }
+
+        function setMenu(open) {
+          menu.classList.toggle("hidden", !open);
+          menuButton.setAttribute("aria-expanded", String(open));
+          syncHeader();
+        }
+
+        dropdowns.forEach((dropdown) => {
+          triggerOf(dropdown).addEventListener("click", () => {
+            clearTimeout(hoverTimer);
+            const open = hoverOpened === dropdown || !isOpen(dropdown);
+            showOnly(open ? dropdown : null);
+          });
+
+          dropdown.addEventListener("pointerenter", (event) => {
+            if (event.pointerType !== "mouse") return;
+            clearTimeout(hoverTimer);
+            if (isOpen(dropdown)) return;
+            const open = () => showOnly(dropdown, true);
+            if (dropdowns.some(isOpen)) open();
+            else hoverTimer = setTimeout(open, 90);
+          });
+          dropdown.addEventListener("pointerleave", (event) => {
+            if (event.pointerType !== "mouse") return;
+            clearTimeout(hoverTimer);
+            hoverTimer = setTimeout(() => showOnly(null), 160);
+          });
+
+          dropdown.addEventListener("focusout", (event) => {
+            const next = event.relatedTarget;
+            if (next && !dropdown.contains(next) && isOpen(dropdown)) showOnly(null);
+          });
+          dropdown.addEventListener("click", (event) => {
+            if (event.target.closest("a")) showOnly(null);
+          });
         });
+
+        menuButton.addEventListener("click", () => setMenu(!isMenuOpen()));
+        menu.addEventListener("click", (event) => {
+          if (event.target.closest("a")) setMenu(false);
+        });
+
+        document.addEventListener("click", (event) => {
+          const open = dropdowns.find(isOpen);
+          if (open && !open.contains(event.target)) showOnly(null);
+          const inMenu = menu.contains(event.target) || menuButton.contains(event.target);
+          if (isMenuOpen() && !inMenu) setMenu(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape") return;
+          const open = dropdowns.find(isOpen);
+          if (open) {
+            if (open.contains(document.activeElement)) triggerOf(open).focus();
+            showOnly(null);
+          }
+          if (isMenuOpen()) {
+            setMenu(false);
+            menuButton.focus();
+          }
+        });
+
+        window.matchMedia("(min-width: 768px)").addEventListener("change", () => {
+          clearTimeout(hoverTimer);
+          showOnly(null);
+          setMenu(false);
+        });
+
+        const panels = dropdowns.map((dropdown) =>
+          document.getElementById(triggerOf(dropdown).getAttribute("aria-controls")),
+        );
+        function levelPanels() {
+          panels.forEach((panel) => (panel.style.height = ""));
+          const heights = panels.map((panel) => panel.getBoundingClientRect().height);
+          const tallest = Math.ceil(Math.max(...heights));
+          panels.forEach((panel) => (panel.style.height = tallest ? tallest + "px" : ""));
+        }
+        levelPanels();
+        requestAnimationFrame(levelPanels);
+        window.addEventListener("load", levelPanels);
+        window.addEventListener("resize", levelPanels);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(levelPanels);
+        }
+      })();
+    </script>
+
+    <!-- Animated Logo Hover GIF (logo-click.js inline) -->
+    <script>
+      (function () {
+        var GIF_URL = "https://www.faved.com/logo-animated.gif?v=2";
+        var GIF_DURATION_MS = 2350;
+        var gifBlob = null;
+        var gifBlobPromise = null;
+
+        function prefetchGif() {
+          if (gifBlob) return Promise.resolve(gifBlob);
+          if (!gifBlobPromise) {
+            gifBlobPromise = fetch(GIF_URL)
+              .then(function (res) {
+                return res.ok ? res.blob() : null;
+              })
+              .then(function (blob) {
+                gifBlob = blob;
+                if (!blob) gifBlobPromise = null;
+                return blob;
+              })
+              .catch(function () {
+                gifBlobPromise = null;
+                return null;
+              });
+          }
+          return gifBlobPromise;
+        }
+
+        function stopPlayback(state) {
+          if (state.timer) {
+            window.clearTimeout(state.timer);
+            state.timer = null;
+          }
+          if (state.overlay && state.overlay.parentNode) {
+            state.overlay.parentNode.removeChild(state.overlay);
+          }
+          state.overlay = null;
+          if (state.objectUrl) {
+            URL.revokeObjectURL(state.objectUrl);
+            state.objectUrl = null;
+          }
+          state.img.style.visibility = "";
+          state.playing = false;
+        }
+
+        function startPlayback(state, blob) {
+          if (!state.hovered || state.playing) return;
+          state.playing = true;
+
+          var overlay = document.createElement("img");
+          overlay.alt = "";
+          overlay.setAttribute("aria-hidden", "true");
+          overlay.style.position = "absolute";
+          overlay.style.inset = "0";
+          overlay.style.width = "100%";
+          overlay.style.height = "100%";
+          overlay.style.objectFit = "contain";
+          overlay.style.transform = "scale(1.22)";
+          overlay.style.mixBlendMode = "multiply";
+          overlay.style.pointerEvents = "none";
+          overlay.style.visibility = "hidden";
+
+          overlay.onload = function () {
+            if (state.overlay !== overlay) return;
+            state.img.style.visibility = "hidden";
+            overlay.style.visibility = "visible";
+            state.timer = window.setTimeout(function () {
+              stopPlayback(state);
+            }, GIF_DURATION_MS);
+          };
+          overlay.onerror = function () {
+            if (state.overlay === overlay) stopPlayback(state);
+          };
+
+          state.overlay = overlay;
+          if (blob) {
+            state.objectUrl = URL.createObjectURL(blob);
+            overlay.src = state.objectUrl;
+          } else {
+            overlay.src = GIF_URL + "&t=" + Date.now();
+          }
+          state.wrap.appendChild(overlay);
+        }
+
+        function init() {
+          var links = document.querySelectorAll("a.logo-shine");
+          if (!links.length) return;
+          for (var i = 0; i < links.length; i++) {
+            (function (link) {
+              var img = link.querySelector("img");
+              if (!img || img.dataset.favedInit === "1") return;
+              img.dataset.favedInit = "1";
+
+              link.style.paddingTop = "4px";
+              link.style.paddingBottom = "4px";
+              link.style.marginTop = "-4px";
+              link.style.marginBottom = "-4px";
+
+              var wrap = document.createElement("span");
+              wrap.className = img.className;
+              wrap.style.position = "relative";
+              wrap.style.display = "inline-block";
+              wrap.style.flexShrink = "0";
+              wrap.style.width = (img.getAttribute("width") || 32) + "px";
+              wrap.style.height = (img.getAttribute("height") || 32) + "px";
+
+              img.className = "";
+              img.style.display = "block";
+              img.style.width = "100%";
+              img.style.height = "100%";
+              img.style.objectFit = "contain";
+
+              img.parentNode.insertBefore(wrap, img);
+              wrap.appendChild(img);
+
+              var state = {
+                img: img,
+                wrap: wrap,
+                hovered: false,
+                playing: false,
+                overlay: null,
+                objectUrl: null,
+                timer: null,
+              };
+
+              function onEnter() {
+                state.hovered = true;
+                if (state.playing) return;
+                if (gifBlob) {
+                  startPlayback(state, gifBlob);
+                } else {
+                  prefetchGif().then(function (blob) {
+                    startPlayback(state, blob);
+                  });
+                }
+              }
+
+              function onLeave() {
+                state.hovered = false;
+              }
+
+              link.addEventListener("mouseenter", onEnter);
+              link.addEventListener("mouseleave", onLeave);
+              link.addEventListener("focus", onEnter);
+              link.addEventListener("blur", onLeave);
+            })(links[i]);
+          }
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", init);
+        } else {
+          init();
+        }
+      })();
     </script>
   </body>
 </html>

@@ -1,4 +1,4 @@
-export type ModelKey = 'gpt-6-luna' | 'gpt-6.2-sol' | 'claude-fable-5-2';
+export type ModelKey = 'gpt-6-luna' | 'gpt-6.2-sol' | 'claude-opus-5-6';
 
 export interface ModelOption {
   id: ModelKey;
@@ -29,9 +29,9 @@ export const MODEL_OPTIONS: readonly ModelOption[] = [
     description: 'Balanced reasoning & edits',
   },
   {
-    id: 'claude-fable-5-2',
-    label: 'Claude Fable 5.2',
-    shortLabel: 'Fable 5.2',
+    id: 'claude-opus-5-6',
+    label: 'Claude Opus 5.6',
+    shortLabel: 'Opus 5.6',
     provider: 'anthropic',
     providerLabel: 'Anthropic',
     description: 'Frontier deep reasoning',

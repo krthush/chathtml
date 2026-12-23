@@ -158,6 +158,12 @@ const DEFAULT_TEMPLATES = [
     isDefault: true,
   },
   {
+    name: 'Feature: Landing Page',
+    file: 'feature-landing-page.html',
+    description: 'Full homepage layout, hero, case studies & FAQ',
+    isDefault: true,
+  },
+  {
     name: 'Feature: Product Page',
     file: 'feature-page.html',
     description: 'Split hero, mock cards, walkthrough & FAQ',

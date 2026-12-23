@@ -1156,6 +1156,112 @@
         border-radius: 9999px;
       }
 
+      /* FAQs (#faq): native <details>, matches public/css/input.css */
+      .faq-item {
+        --faq-pad: 1rem;
+        scroll-margin-top: 6rem;
+      }
+      @media (min-width: 768px) {
+        .faq-item {
+          --faq-pad: 1.25rem;
+        }
+      }
+      .faq-item + .faq-item {
+        border-top: 1px solid #e5e7eb;
+      }
+      .faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem var(--faq-pad);
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        font-weight: 600;
+        color: #000;
+        text-wrap: balance;
+        cursor: pointer;
+        list-style: none;
+      }
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-item summary::after {
+        content: "";
+        flex-shrink: 0;
+        width: 10px;
+        height: 10px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 46v420M46 256h420' stroke='%23000' stroke-width='92' stroke-linecap='round'/%3E%3C/svg%3E");
+        transition: transform 0.3s ease;
+      }
+      .faq-item[open] summary::after {
+        transform: rotate(45deg);
+      }
+      .faq-item::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition:
+          grid-template-rows 0.3s ease,
+          content-visibility 0.3s allow-discrete;
+      }
+      .faq-item[open]::details-content {
+        grid-template-rows: 1fr;
+      }
+      .faq-answer {
+        min-height: 0;
+        overflow: hidden;
+        padding: 0 var(--faq-pad);
+        color: #4b5563;
+        text-wrap: pretty;
+      }
+      .faq-answer > * + * {
+        margin-top: 0.5rem;
+      }
+      .faq-answer > :last-child {
+        padding-bottom: 1.25rem;
+      }
+      .faq-answer ul {
+        padding-left: 1.25rem;
+        list-style: disc;
+      }
+      .faq-answer li + li {
+        margin-top: 0.25rem;
+      }
+      .faq-answer strong {
+        font-weight: 600;
+        color: #000;
+      }
+      .faq-answer a {
+        color: #fcb150;
+      }
+      .faq-answer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Floating quote above the FAQ rocket */
+      .rocket-quote-float {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% - 50px);
+        width: 100%;
+        transform: translateX(-50%) translateY(10px);
+        opacity: 0;
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease;
+        pointer-events: none;
+      }
+      .rocket-quote-float.is-visible {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .is-offscreen *,
+      .is-offscreen *::before,
+      .is-offscreen *::after {
+        animation-play-state: paused !important;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .stat-number.is-shimmering,
         .hero-title-gold.is-shimmering,
@@ -1172,6 +1278,13 @@
         .browse-panel.is-active {
           transition: none;
           transform: none;
+        }
+        .faq-item summary::after,
+        .rocket-quote-float {
+          transition: none;
+        }
+        .faq-item::details-content {
+          transition: none;
         }
       }
     </style>
@@ -2997,7 +3110,7 @@
           </div>
         </section>
 
-        <!-- FAQ + Launch Rocket CTA Section -->
+        <!-- FAQ Section -->
         <section
           id="faq"
           style="scroll-margin-top: 5rem"
@@ -3005,28 +3118,34 @@
           aria-label="Frequently Asked Questions"
         >
           <div class="max-w-6xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-16 md:gap-32 items-center">
-              <!-- Left Side - Launch Rocket CTA -->
-              <div class="text-center flex flex-col justify-center items-center">
-                <div class="max-w-sm mx-auto">
-                  <lottie-player
-                    id="launch-rocket"
-                    src="https://lottie.host/aee088be-58b5-4a46-a6e3-7615156c7f9c/2YySN9D1zo.json"
-                    background="#fff"
-                    speed="2"
-                    style="width: 200px; height: 200px; margin: 0 auto; cursor: pointer;"
-                    direction="1"
-                    mode="normal"
-                    loop
-                    autoplay
-                    role="button"
-                    tabindex="0"
-                    aria-label="Reveal a message"
-                  ></lottie-player>
-                  <p id="rocket-quote" class="hidden font-caveat text-2xl font-bold text-gold-200 leading-tight mb-6">
-                    Shoot for the moon. Even if you miss, you'll land among the stars.
+            <div
+              class="grid items-start gap-16 md:gap-12 lg:gap-20 md:grid-cols-[3fr_4fr] lg:grid-cols-[1fr_2fr] xl:grid-cols-[3fr_7fr]"
+            >
+              <!-- Left Side - CTA: stays in view while the questions open and close -->
+              <div class="text-center md:sticky md:top-28">
+                <div class="relative max-w-sm mx-auto">
+                  <p
+                    id="rocket-quote"
+                    class="rocket-quote-float font-caveat text-2xl font-bold text-gold-200 leading-tight"
+                  >
+                    Shoot for the moon. Even if you miss, you'll land among the
+                    stars.
                   </p>
-                  <h3 class="text-5xl md:text-6xl font-bold text-black mb-6">
+                  <button
+                    type="button"
+                    id="launch-rocket"
+                    class="block mx-auto"
+                    aria-label="Reveal a message"
+                  >
+                    <img
+                      src="https://www.faved.com/images/rocket.svg"
+                      width="200"
+                      height="200"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </button>
+                  <h3 class="text-5xl font-bold text-black mb-6">
                     Launch now on Faved
                   </h3>
                   <p class="text-lg font-medium text-gray-600 mb-6">
@@ -3037,117 +3156,240 @@
                   <a
                     href="https://www.faved.com/onboarding/brands"
                     class="btn-gold inline-flex items-center justify-center py-2 px-8 text-base"
-                    >Sign Up<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg
+                    >Sign Up<svg
+                      class="h-4 w-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" /></svg
                   ></a>
                 </div>
               </div>
 
-              <!-- Right Side - FAQ Accordion -->
+              <!-- Right Side - FAQ -->
               <div>
-                <p class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-4 md:mb-2">
+                <p
+                  class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-4 md:mb-2"
+                >
                   Everything you need to know
                 </p>
-                <h2 class="text-4xl md:text-6xl font-bold text-black mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-black mb-6">
                   FAQs
                 </h2>
-                <div class="space-y-4">
-                  <div id="faq-1" style="scroll-margin-top: 6rem" class="faq-item border-b border-gray-200 pb-4">
-                    <button type="button" class="faq-toggle flex justify-between items-center w-full text-left">
-                      <span class="text-lg font-semibold text-black">How does it work?</span>
-                      <img src="https://www.faved.com/images/plus.png" width="10" alt="" class="faq-icon transition-transform duration-300" />
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
+                <div
+                  class="rounded-2xl border border-gray-200 bg-white shadow-sm"
+                >
+                  <details id="faq-how" name="faq" class="faq-item">
+                    <summary>How does it work?</summary>
+                    <div class="faq-answer">
                       <p>
-                        View influencers that fit your criteria and make offers
-                        on the platform. We'll get you responses in 24h and
-                        handle contracts, deliverables and payments. Track
-                        campaigns so you can rebook successful partnerships and
-                        find other similar creators.
+                        Faved is a platform, not an agency. You run your
+                        campaigns, and we take care of the admin:
                       </p>
+                      <ul>
+                        <li>
+                          <strong>Find:</strong> Search 40,000+ creators by
+                          niche, audience, views and past sponsors, or ask our
+                          team for a shortlist.
+                        </li>
+                        <li>
+                          <strong>Book:</strong> Send an offer with your brief
+                          and your price. Most replies come back within a day.
+                        </li>
+                        <li>
+                          <strong>Approve:</strong> Creators send you a draft
+                          first, and post once you're happy with it.
+                        </li>
+                        <li>
+                          <strong>Pay:</strong> You pay Faved, and we pay each
+                          creator after their content goes live.
+                        </li>
+                        <li>
+                          <strong>Track:</strong> See how each post performed,
+                          so you can rebook the best.
+                        </li>
+                      </ul>
                     </div>
-                  </div>
-
-                  <div id="faq-2" style="scroll-margin-top: 6rem" class="faq-item border-b border-gray-200 pb-4">
-                    <button type="button" class="faq-toggle flex justify-between items-center w-full text-left">
-                      <span class="text-lg font-semibold text-black">What types of influencers can I reach?</span>
-                      <img src="https://www.faved.com/images/plus.png" width="10" alt="" class="faq-icon transition-transform duration-300" />
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
+                  </details>
+                  <details id="faq-influencers" name="faq" class="faq-item">
+                    <summary>What types of influencers can I reach?</summary>
+                    <div class="faq-answer">
                       <p>
-                        We have influencers across YouTube, LinkedIn, X
-                        (Twitter), Instagram, TikTok, Podcasts and Twitch. They
-                        have audiences mostly in the US, UK, CA, AU and Europe.
+                        You can choose from 40,000+ influencers, in almost every
+                        niche:
                       </p>
+                      <ul>
+                        <li>
+                          <strong>Platforms:</strong> YouTube, Instagram,
+                          TikTok, LinkedIn and X.
+                        </li>
+                        <li>
+                          <strong>Niches:</strong> Everything from gaming,
+                          travel and make-up to homesteading and airline
+                          reviews.
+                        </li>
+                        <li>
+                          <strong>Audiences:</strong> Mostly in the US, UK,
+                          Canada, Australia and Europe. On YouTube, Instagram
+                          and TikTok you can search by the audience's country,
+                          age and gender.
+                        </li>
+                        <li>
+                          <strong>Profiles:</strong> Each one shows recent
+                          views, engagement and past sponsors, so you can judge
+                          the fit before you book.
+                        </li>
+                      </ul>
                     </div>
-                  </div>
-
-                  <div id="faq-3" style="scroll-margin-top: 6rem" class="faq-item border-b border-gray-200 pb-4">
-                    <button type="button" class="faq-toggle flex justify-between items-center w-full text-left">
-                      <span class="text-lg font-semibold text-black">I'm a creator. How do I join?</span>
-                      <img src="https://www.faved.com/images/plus.png" width="10" alt="" class="faq-icon transition-transform duration-300" />
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
+                  </details>
+                  <details id="faq-pricing" name="faq" class="faq-item">
+                    <summary>What is the pricing?</summary>
+                    <div class="faq-answer">
                       <p>
-                        Sign-up
-                        <a href="https://www.faved.com/onboarding/creators" class="text-blue-600 underline">here</a>
-                        to start receiving offers.
+                        $299 per user per month, plus the price of any
+                        influencers you book. You can sign up and look around
+                        for free first.
                       </p>
+                      <ul>
+                        <li>
+                          <strong>Influencer prices:</strong> The prices you see
+                          already include our fee.
+                        </li>
+                        <li>
+                          <strong>One contract:</strong> You sign with Faved,
+                          and we contract each creator for you. We can also work
+                          from your own contract template.
+                        </li>
+                        <li>
+                          <strong>One company to pay:</strong> You pay Faved,
+                          and we pay each creator after their content goes live,
+                          so your legal and finance teams only deal with us.
+                        </li>
+                      </ul>
                     </div>
-                  </div>
-
-                  <div id="faq-4" style="scroll-margin-top: 6rem" class="faq-item border-b border-gray-200 pb-4">
-                    <button type="button" class="faq-toggle flex justify-between items-center w-full text-left">
-                      <span class="text-lg font-semibold text-black">What is the pricing?</span>
-                      <img src="https://www.faved.com/images/plus.png" width="10" alt="" class="faq-icon transition-transform duration-300" />
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
+                  </details>
+                  <details id="faq-approval" name="faq" class="faq-item">
+                    <summary>Can I approve and reuse content?</summary>
+                    <div class="faq-answer">
                       <p>
-                        $299 per user per month + the cost of any influencer
-                        bookings you make on Faved.<br /><br />
-                        There are no hidden fees - all prices listed on Faved
-                        already have our transaction fees included. We handle
-                        multiple rounds of negotiations with influencers so that
-                        offers you make as well as any listed prices are the
-                        lowest prices possible.
+                        Yes. You see each draft before it goes live, and you can
+                        ask for anything extra in the offer:
                       </p>
+                      <ul>
+                        <li>
+                          <strong>Drafts:</strong> Approve a draft or ask for
+                          changes. The creator posts once you're happy with it.
+                        </li>
+                        <li>
+                          <strong>AI Review:</strong> Checks each draft against
+                          your brief, and writes feedback you can edit.
+                        </li>
+                        <li>
+                          <strong>Usage rights:</strong> To run the content in
+                          your own ads, say in the offer how long you'd like the
+                          rights for. The creator can include that in their
+                          price.
+                        </li>
+                        <li>
+                          <strong>Exclusivity:</strong> You can also ask a
+                          creator not to promote similar brands for a set time.
+                        </li>
+                      </ul>
                     </div>
-                  </div>
-
-                  <div id="faq-5" style="scroll-margin-top: 6rem" class="faq-item border-b border-gray-200 pb-4">
-                    <button type="button" class="faq-toggle flex justify-between items-center w-full text-left">
-                      <span class="text-lg font-semibold text-black">Someone claiming to be Faved reached out to me. Is it legitimate?</span>
-                      <img src="https://www.faved.com/images/plus.png" width="10" alt="" class="faq-icon transition-transform duration-300" />
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
+                  </details>
+                  <details id="faq-results" name="faq" class="faq-item">
+                    <summary>How do I track results?</summary>
+                    <div class="faq-answer">
                       <p>
-                        We speak with thousands of creators every week, so
-                        outreach may come from Faved-owned or partner domains.
+                        Every post you book is in one place, with its results
+                        updated daily:
                       </p>
-                      <p class="mt-3">Official and partner domains include:</p>
-                      <p class="mt-2">
-                        <a href="https://www.faved.com" class="text-gold-200 hover:underline">faved.com</a>,
-                        <a href="https://faved.co" class="text-gold-200 hover:underline">faved.co</a>,
-                        <a href="https://faved.co.uk" class="text-gold-200 hover:underline">faved.co.uk</a>,
-                        <a href="https://favedd.com" class="text-gold-200 hover:underline">favedd.com</a>,
-                        <a href="https://favedagency.com" class="text-gold-200 hover:underline">favedagency.com</a>,
-                        <a href="https://favedcreators.com" class="text-gold-200 hover:underline">favedcreators.com</a>,
-                        <a href="https://favedinfluencers.com" class="text-gold-200 hover:underline">favedinfluencers.com</a>,
-                        <a href="https://favedmedia.com" class="text-gold-200 hover:underline">favedmedia.com</a>,
-                        <a href="https://favedcollabs.com" class="text-gold-200 hover:underline">favedcollabs.com</a>,
-                        <a href="https://favedsponsorships.com" class="text-gold-200 hover:underline">favedsponsorships.com</a>,
-                        <a href="https://favedlabs.com" class="text-gold-200 hover:underline">favedlabs.com</a>,
-                        <a href="https://favedtalent.com" class="text-gold-200 hover:underline">favedtalent.com</a>,
-                        <a href="https://joinfaved.com" class="text-gold-200 hover:underline">joinfaved.com</a>,
-                        <a href="https://tryfaved.com" class="text-gold-200 hover:underline">tryfaved.com</a>,
-                        <a href="https://usefaved.com" class="text-gold-200 hover:underline">usefaved.com</a>,
-                        <a href="https://favorited.me" class="text-gold-200 hover:underline">favorited.me</a>
+                      <ul>
+                        <li>
+                          <strong>Views:</strong> See the views, engagement and
+                          cost per 1,000 views of each post.
+                        </li>
+                        <li>
+                          <strong>Clicks:</strong> Every booking gets its own
+                          tracking link, on your domain or ours.
+                        </li>
+                        <li>
+                          <strong>Sales:</strong> Add our snippet to your site
+                          to see the sales each creator brings in. It works with
+                          Shopify, Google Tag Manager, WordPress and more.
+                        </li>
+                      </ul>
+                    </div>
+                  </details>
+                  <details id="faq-join" name="faq" class="faq-item">
+                    <summary>I'm a creator. How do I join?</summary>
+                    <div class="faq-answer">
+                      <p>
+                        It's free, whether you create content or manage people
+                        who do:
                       </p>
-                      <p class="mt-3">
-                        If a message comes from a different domain, treat it
+                      <ul>
+                        <li>
+                          <strong>Creators:</strong>
+                          <a href="https://www.faved.com/onboarding/creators"
+                            >Sign up here</a
+                          >
+                          to start receiving offers.
+                        </li>
+                        <li>
+                          <strong>Managers:</strong>
+                          <a href="https://www.faved.com/onboarding/agencies"
+                            >Join as an agency</a
+                          >
+                          to add your roster and answer their offers in one
+                          place.
+                        </li>
+                      </ul>
+                    </div>
+                  </details>
+                  <details id="faq-legit" name="faq" class="faq-item">
+                    <summary>
+                      Someone claiming to be Faved reached out to me. Is it
+                      legitimate?
+                    </summary>
+                    <div class="faq-answer">
+                      <p>
+                        We speak with thousands of creators every week, so our
+                        emails come from several domains. These are all ours:
+                      </p>
+                      <p>
+                        <a href="https://www.faved.com">faved.com</a>,
+                        <a href="https://faved.co">faved.co</a>,
+                        <a href="https://faved.co.uk">faved.co.uk</a>,
+                        <a href="https://favedd.com">favedd.com</a>,
+                        <a href="https://favedagency.com">favedagency.com</a>,
+                        <a href="https://favedcreators.com">favedcreators.com</a
+                        >,
+                        <a href="https://favedinfluencers.com"
+                          >favedinfluencers.com</a
+                        >, <a href="https://favedmedia.com">favedmedia.com</a>,
+                        <a href="https://favedcollabs.com">favedcollabs.com</a>,
+                        <a href="https://favedsponsorships.com"
+                          >favedsponsorships.com</a
+                        >, <a href="https://favedlabs.com">favedlabs.com</a>,
+                        <a href="https://favedtalent.com">favedtalent.com</a>,
+                        <a href="https://joinfaved.com">joinfaved.com</a>,
+                        <a href="https://tryfaved.com">tryfaved.com</a>,
+                        <a href="https://usefaved.com">usefaved.com</a>,
+                        <a href="https://favorited.me">favorited.me</a>
+                      </p>
+                      <p>
+                        If a message comes from any other domain, treat it
                         cautiously.
                       </p>
                     </div>
-                  </div>
+                  </details>
                 </div>
               </div>
             </div>
@@ -3273,43 +3515,8 @@
       </footer>
     </div>
 
-    <!-- Lazy Lottie Player for Launch Rocket -->
+    <!-- Core Page Interactions (Shimmers, FAQs, Rocket Quote, Testimonials) -->
     <script>
-      (function () {
-        const rocket = document.getElementById("launch-rocket");
-        if (!rocket) return;
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (!entries[0].isIntersecting) return;
-            io.disconnect();
-            const s = document.createElement("script");
-            s.src = "https://unpkg.com/@lottiefiles/lottie-player@2.0.12/dist/lottie-player.js";
-            s.integrity = "sha384-i8zT4p4C0XG4mPhfz0zuffZpppP8NjlttNsP6srEdEBatwZkcYUBoQtAW7sfKEp2";
-            s.crossOrigin = "anonymous";
-            document.body.appendChild(s);
-          },
-          { rootMargin: "600px" },
-        );
-        io.observe(rocket);
-      })();
-    </script>
-
-    <!-- Core Page Interactions (Rocket Quote, Shimmers, FAQs, Testimonials) -->
-    <script>
-      (function () {
-        const rocket = document.getElementById("launch-rocket");
-        const quote = document.getElementById("rocket-quote");
-        if (!rocket || !quote) return;
-        const toggle = () => quote.classList.toggle("hidden");
-        rocket.addEventListener("click", toggle);
-        rocket.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggle();
-          }
-        });
-      })();
-
       // Gold stat figures shimmer on scroll
       (function () {
         const figures = document.querySelectorAll(".stat-number");
@@ -3335,39 +3542,66 @@
         el.classList.add("is-shimmering");
       })();
 
-      // FAQ accordion + #faq-N deep link
-      document.querySelectorAll(".faq-toggle").forEach((toggle) => {
-        toggle.addEventListener("click", function () {
-          const content = this.nextElementSibling;
-          const icon = this.querySelector(".faq-icon");
-          content.classList.toggle("hidden");
-          if (icon) {
-            icon.style.transform = content.classList.contains("hidden") ? "rotate(0deg)" : "rotate(45deg)";
-          }
-        });
-      });
+      // FAQ interactions + rocket quote + offscreen animation pause (faq.js inline)
+      (function () {
+        const faq = document.getElementById("faq");
+        if (!faq) return;
+        const HEADER_PX = 96;
+        const SLIDE_MS = 400;
 
-      function openFaqFromHash() {
-        const match = location.hash.match(/^#faq-(\d+)$/);
-        const item = match && document.getElementById("faq-" + match[1]);
-        if (!item) return;
-        if (item.querySelector(".faq-content").classList.contains("hidden")) {
-          item.querySelector(".faq-toggle").click();
+        faq.addEventListener("click", (event) => {
+          const summary = event.target.closest("summary");
+          if (!summary || summary.parentElement.open) return;
+          const end = performance.now() + SLIDE_MS;
+          requestAnimationFrame(function follow(now) {
+            const covered = HEADER_PX - summary.getBoundingClientRect().top;
+            if (covered > 0) window.scrollBy({ top: -covered, behavior: "instant" });
+            if (now < end) requestAnimationFrame(follow);
+          });
+        });
+
+        function openFromHash() {
+          const linked = document.getElementById(location.hash.slice(1));
+          const target = linked && linked.closest(".faq-item, #faq");
+          if (!target) return;
+          if (target !== faq) target.open = true;
+          const pin = () =>
+            target.scrollIntoView({ block: "start", behavior: "instant" });
+          pin();
+          const observer = new ResizeObserver(pin);
+          observer.observe(document.body);
+          const userEvents = ["wheel", "touchstart", "keydown", "mousedown"];
+          const stop = () => {
+            observer.disconnect();
+            userEvents.forEach((e) => window.removeEventListener(e, stop));
+          };
+          userEvents.forEach((e) =>
+            window.addEventListener(e, stop, { passive: true }),
+          );
+          setTimeout(stop, 15000);
         }
-        const pin = () => item.scrollIntoView({ block: "start", behavior: "instant" });
-        pin();
-        const observer = new ResizeObserver(pin);
-        observer.observe(document.body);
-        const userEvents = ["wheel", "touchstart", "keydown", "mousedown"];
-        const stop = () => {
-          observer.disconnect();
-          userEvents.forEach((e) => window.removeEventListener(e, stop));
-        };
-        userEvents.forEach((e) => window.addEventListener(e, stop, { passive: true }));
-        setTimeout(stop, 15000);
-      }
-      window.addEventListener("hashchange", openFaqFromHash);
-      openFaqFromHash();
+        window.addEventListener("hashchange", openFromHash);
+        openFromHash();
+
+        const sections = new IntersectionObserver((entries) => {
+          entries.forEach(({ target, isIntersecting }) =>
+            target.classList.toggle("is-offscreen", !isIntersecting),
+          );
+        });
+        document
+          .querySelectorAll("main > section")
+          .forEach((section) => sections.observe(section));
+
+        const rocket = document.getElementById("launch-rocket");
+        if (!rocket) return;
+        const quote = document.getElementById("rocket-quote");
+        let hideTimer = null;
+        rocket.addEventListener("click", () => {
+          quote.classList.add("font-caveat", "is-visible");
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => quote.classList.remove("is-visible"), 3000);
+        });
+      })();
 
       // Testimonial Spotlight
       (function () {

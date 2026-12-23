@@ -209,6 +209,103 @@
           0 10px 15px -3px rgba(0, 0, 0, 0.1),
           0 4px 6px -4px rgba(0, 0, 0, 0.1);
       }
+
+      /* FAQs (#faq): native <details>, matches public/css/input.css */
+      .faq-item {
+        --faq-pad: 1rem;
+        scroll-margin-top: 6rem;
+      }
+      @media (min-width: 768px) {
+        .faq-item {
+          --faq-pad: 1.25rem;
+        }
+      }
+      .faq-item + .faq-item {
+        border-top: 1px solid #e5e7eb;
+      }
+      .faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem var(--faq-pad);
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        font-weight: 600;
+        color: #000;
+        text-wrap: balance;
+        cursor: pointer;
+        list-style: none;
+      }
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-item summary::after {
+        content: "";
+        flex-shrink: 0;
+        width: 10px;
+        height: 10px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 46v420M46 256h420' stroke='%23000' stroke-width='92' stroke-linecap='round'/%3E%3C/svg%3E");
+        transition: transform 0.3s ease;
+      }
+      .faq-item[open] summary::after {
+        transform: rotate(45deg);
+      }
+      .faq-item::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition:
+          grid-template-rows 0.3s ease,
+          content-visibility 0.3s allow-discrete;
+      }
+      .faq-item[open]::details-content {
+        grid-template-rows: 1fr;
+      }
+      .faq-answer {
+        min-height: 0;
+        overflow: hidden;
+        padding: 0 var(--faq-pad);
+        color: #4b5563;
+        text-wrap: pretty;
+      }
+      .faq-answer > * + * {
+        margin-top: 0.5rem;
+      }
+      .faq-answer > :last-child {
+        padding-bottom: 1.25rem;
+      }
+      .faq-answer ul {
+        padding-left: 1.25rem;
+        list-style: disc;
+      }
+      .faq-answer li + li {
+        margin-top: 0.25rem;
+      }
+      .faq-answer strong {
+        font-weight: 600;
+        color: #000;
+      }
+      .faq-answer a {
+        color: #fcb150;
+      }
+      .faq-answer a:hover {
+        text-decoration: underline;
+      }
+
+      .is-offscreen *,
+      .is-offscreen *::before,
+      .is-offscreen *::after {
+        animation-play-state: paused !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .faq-item summary::after {
+          transition: none;
+        }
+        .faq-item::details-content {
+          transition: none;
+        }
+      }
     </style>
 
     <!-- PostHog -->
@@ -870,7 +967,7 @@
                   <a href="#section-3">Step 2: Write fast, tight briefs</a>
                 </li>
                 <li class="ml-4">
-                  <a href="#faqs">Frequently asked questions</a>
+                  <a href="#faq">Frequently asked questions</a>
                 </li>
               </ol>
 
@@ -950,23 +1047,38 @@
                 </ul>
               </article>
 
-              <h3 id="faqs">FAQs</h3>
-              <div
-                class="my-6 rounded-2xl border border-slate-200 bg-slate-50 p-6"
-              >
-                <p>
-                  <strong>1. How fast can a brand launch a creator campaign?</strong><br />
-                  With vetted creators and upfront pricing, teams regularly go
-                  from shortlisting creators to accepted offers in under 24
-                  hours.
-                </p>
-                <p>
-                  <strong>2. How should we measure campaign ROI?</strong><br />
-                  Track cost per view, cost per click via custom tracking links,
-                  and direct conversions alongside post-purchase attribution.
-                </p>
-              </div>
             </article>
+
+            <!-- FAQs -->
+            <div id="faq" class="mt-8 scroll-mt-28">
+              <h2 class="mb-4 text-2xl font-bold text-black">FAQs</h2>
+              <div
+                class="rounded-2xl border border-gray-200 bg-white shadow-sm"
+              >
+                <details id="faq-speed" name="faq" class="faq-item">
+                  <summary>
+                    How fast can a brand launch a creator campaign?
+                  </summary>
+                  <div class="faq-answer">
+                    <p>
+                      With vetted creators and upfront pricing, teams regularly
+                      go from shortlisting creators to accepted offers in under
+                      24 hours.
+                    </p>
+                  </div>
+                </details>
+                <details id="faq-roi" name="faq" class="faq-item">
+                  <summary>How should we measure campaign ROI?</summary>
+                  <div class="faq-answer">
+                    <p>
+                      Track cost per view, cost per click via custom tracking
+                      links, and direct conversions alongside post-purchase
+                      attribution.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
 
             <!-- About Faved Section -->
             <div class="mt-8">
@@ -1479,6 +1591,69 @@
         } else {
           init();
         }
+      })();
+    </script>
+
+    <!-- FAQ Interactions (faq.js inline) -->
+    <script>
+      (function () {
+        const faq = document.getElementById("faq");
+        if (!faq) return;
+        const HEADER_PX = 96;
+        const SLIDE_MS = 400;
+
+        faq.addEventListener("click", (event) => {
+          const summary = event.target.closest("summary");
+          if (!summary || summary.parentElement.open) return;
+          const end = performance.now() + SLIDE_MS;
+          requestAnimationFrame(function follow(now) {
+            const covered = HEADER_PX - summary.getBoundingClientRect().top;
+            if (covered > 0) window.scrollBy({ top: -covered, behavior: "instant" });
+            if (now < end) requestAnimationFrame(follow);
+          });
+        });
+
+        function openFromHash() {
+          const linked = document.getElementById(location.hash.slice(1));
+          const target = linked && linked.closest(".faq-item, #faq");
+          if (!target) return;
+          if (target !== faq) target.open = true;
+          const pin = () =>
+            target.scrollIntoView({ block: "start", behavior: "instant" });
+          pin();
+          const observer = new ResizeObserver(pin);
+          observer.observe(document.body);
+          const userEvents = ["wheel", "touchstart", "keydown", "mousedown"];
+          const stop = () => {
+            observer.disconnect();
+            userEvents.forEach((e) => window.removeEventListener(e, stop));
+          };
+          userEvents.forEach((e) =>
+            window.addEventListener(e, stop, { passive: true }),
+          );
+          setTimeout(stop, 15000);
+        }
+        window.addEventListener("hashchange", openFromHash);
+        openFromHash();
+
+        const sections = new IntersectionObserver((entries) => {
+          entries.forEach(({ target, isIntersecting }) =>
+            target.classList.toggle("is-offscreen", !isIntersecting),
+          );
+        });
+        document
+          .querySelectorAll("main > section")
+          .forEach((section) => sections.observe(section));
+
+        const rocket = document.getElementById("launch-rocket");
+        if (!rocket) return;
+        const quote = document.getElementById("rocket-quote");
+        let hideTimer = null;
+        rocket.addEventListener("click", () => {
+          quote.classList.add("font-caveat", "is-visible");
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => quote.classList.remove("is-visible"), 3000);
+        });
       })();
     </script>
   </body>

@@ -43,7 +43,7 @@ BLOB_READ_WRITE_TOKEN=your-vercel-blob-token
 **Models:**
 - **GPT-6 Luna** (`gpt-6-luna`, default) — OpenAI (`OPENAI_API_KEY`)
 - **GPT-6.2 Sol** (`gpt-6.2-sol`) — OpenAI (`OPENAI_API_KEY`)
-- **Claude Fable 5.2** (`claude-fable-5-2`) — Anthropic (`ANTHROPIC_API_KEY`)
+- **Claude Opus 5.6** (`claude-opus-5-6`) — Anthropic (`ANTHROPIC_API_KEY`)
 
 **Password Protection:**
 Set `SITE_PASSWORD` to require a password before accessing the site or any API routes. Changing `SITE_PASSWORD` immediately invalidates existing sessions.

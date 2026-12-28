@@ -1274,6 +1274,24 @@
         transform: translateX(-50%) translateY(0);
       }
 
+      .below-fold {
+        content-visibility: auto;
+        contain-intrinsic-height: auto var(--h);
+        animation: skipFirstFrame 0.05s;
+      }
+      @media (min-width: 768px) {
+        .below-fold {
+          contain-intrinsic-height: auto var(--h-md);
+        }
+      }
+      @keyframes skipFirstFrame {
+        from,
+        to {
+          content-visibility: hidden;
+          visibility: hidden;
+        }
+      }
+
       .is-offscreen *,
       .is-offscreen *::before,
       .is-offscreen *::after {
@@ -1734,7 +1752,7 @@
             <div class="hidden md:flex items-center justify-end gap-3">
               <a
                 href="https://www.faved.com/creators"
-                class="hidden lg:block whitespace-nowrap text-black text-base leading-tight font-bold pr-2 transition-opacity duration-200 hover:text-gray-500 hover:underline"
+                class="hidden lg:block whitespace-nowrap rounded-xl px-3 py-2 text-base font-bold text-black transition-colors hover:bg-gray-100"
                 >Creators &amp; Agencies</a
               >
               <a
@@ -2353,6 +2371,218 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <!-- What Faved works with: AI agents, each linked to where you add Faved,
+             and the platforms creators post on. One line from lg up; below xl the
+             platforms show as icons only -->
+        <section class="px-4 pb-4 pt-2 md:px-6 md:pb-0 md:pt-8">
+          <div
+            class="mx-auto flex flex-col items-center gap-x-8 gap-y-3.5 rounded-2xl border border-gray-200 px-3 py-4 text-[13px] font-semibold text-gray-700 sm:w-fit sm:px-8 sm:text-sm lg:flex-row"
+          >
+            <div
+              class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5"
+            >
+              <p class="w-full text-center font-medium text-gray-500 sm:w-auto">
+                Run campaigns from
+              </p>
+              <ul
+                class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 sm:gap-x-5"
+              >
+                <li>
+                  <a
+                    href="https://chatgpt.com/plugins/plugin_asdk_app_6b1997bf6fac8191b75330ec8aa00ae1?search=Faved"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Faved in ChatGPT"
+                    class="-my-1 flex items-center gap-1.5 py-1 underline-offset-4 hover:text-black hover:underline sm:gap-2"
+                    ><svg
+                      viewBox="1.68 1.75 16.65 16.5"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      class="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]"
+                    >
+                      <path
+                        d="M11.248 18.25q-.825 0-1.568-.314a4.3 4.3 0 0 1-1.32-.874 4 4 0 0 1-1.304.214 4 4 0 0 1-2.046-.544 4.27 4.27 0 0 1-1.518-1.485 4 4 0 0 1-.56-2.095q0-.48.131-1.04A4.4 4.4 0 0 1 2.04 10.71a4.07 4.07 0 0 1 .017-3.4 4.2 4.2 0 0 1 1.056-1.418 3.8 3.8 0 0 1 1.6-.842 3.9 3.9 0 0 1 .76-1.683q.593-.759 1.451-1.188a4.04 4.04 0 0 1 1.832-.429q.825 0 1.567.313.742.314 1.32.875a4 4 0 0 1 1.304-.215q1.106 0 2.046.545a4.14 4.14 0 0 1 1.501 1.485q.578.941.578 2.095 0 .48-.132 1.04.66.61 1.023 1.419.363.792.363 1.666 0 .892-.38 1.717a4.3 4.3 0 0 1-1.072 1.435 3.8 3.8 0 0 1-1.584.825 3.8 3.8 0 0 1-.775 1.683 4.06 4.06 0 0 1-1.436 1.188 4.04 4.04 0 0 1-1.832.429m-4.076-2.062q.825 0 1.435-.347l3.103-1.782a.36.36 0 0 0 .164-.313v-1.42L7.881 14.62a.67.67 0 0 1-.726 0l-3.118-1.798a.5.5 0 0 1-.017.115v.198q0 .841.396 1.551.413.693 1.139 1.089a3.2 3.2 0 0 0 1.617.412m.165-2.69a.4.4 0 0 0 .181.05q.083 0 .165-.05l1.238-.71-3.977-2.31a.7.7 0 0 1-.363-.643v-3.58q-.825.362-1.32 1.122a2.9 2.9 0 0 0-.495 1.65q0 .809.413 1.55.412.743 1.072 1.123zm3.91 3.663q.875 0 1.585-.396a2.96 2.96 0 0 0 1.534-2.64v-3.564a.32.32 0 0 0-.165-.297l-1.254-.726v4.604a.7.7 0 0 1-.363.643l-3.119 1.799a3 3 0 0 0 1.783.577m.627-6.039V8.878L10.01 7.822 8.129 8.878v2.244l1.881 1.056zM7.057 5.859a.7.7 0 0 1 .363-.644l3.119-1.798a3 3 0 0 0-1.782-.578q-.874 0-1.584.396A2.96 2.96 0 0 0 6.05 4.324a3.07 3.07 0 0 0-.396 1.551v3.547q0 .199.165.314l1.237.726zm8.383 7.887q.825-.364 1.303-1.123.495-.758.495-1.65a3.15 3.15 0 0 0-.412-1.55q-.413-.743-1.073-1.123l-3.086-1.782q-.099-.065-.181-.049a.3.3 0 0 0-.165.05l-1.238.692 3.993 2.327a.6.6 0 0 1 .264.264.64.64 0 0 1 .1.363zm-3.317-8.382a.63.63 0 0 1 .726 0l3.135 1.831v-.297q0-.792-.396-1.501a2.86 2.86 0 0 0-1.105-1.155q-.71-.43-1.65-.43-.825 0-1.436.347L8.294 5.941a.36.36 0 0 0-.165.314v1.418z"
+                      /></svg
+                    >ChatGPT</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://claude.ai/plugins/id/plugin_01VAjF3ZGPRxAbMQv8MSAKW1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Faved in Claude"
+                    class="-my-1 flex items-center gap-1.5 py-1 underline-offset-4 hover:text-black hover:underline sm:gap-2"
+                    ><svg
+                      viewBox="0 0 125 125"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      class="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]"
+                    >
+                      <path
+                        d="M54.375 118.75L56.125 111L58.125 101L59.75 93L61.25 83.125L62.125 79.875L62 79.625L61.375 79.75L53.875 90L42.5 105.375L33.5 114.875L31.375 115.75L27.625 113.875L28 110.375L30.125 107.375L42.5 91.5L50 81.625L54.875 76L54.75 75.25H54.5L21.5 96.75L15.625 97.5L13 95.125L13.375 91.25L14.625 90L24.5 83.125L49.125 69.375L49.5 68.125L49.125 67.5H47.875L43.75 67.25L29.75 66.875L17.625 66.375L5.75 65.75L2.75 65.125L0 61.375L0.25 59.5L2.75 57.875L6.375 58.125L14.25 58.75L26.125 59.5L34.75 60L47.5 61.375H49.5L49.75 60.5L49.125 60L48.625 59.5L36.25 51.25L23 42.5L16 37.375L12.25 34.75L10.375 32.375L9.625 27.125L13 23.375L17.625 23.75L18.75 24L23.375 27.625L33.25 35.25L46.25 44.875L48.125 46.375L49 45.875V45.5L48.125 44.125L41.125 31.375L33.625 18.375L30.25 13L29.375 9.75C29.0417 8.625 28.875 7.375 28.875 6L32.75 0.750006L34.875 0L40.125 0.750006L42.25 2.625L45.5 10L50.625 21.625L58.75 37.375L61.125 42.125L62.375 46.375L62.875 47.75H63.75V47L64.375 38L65.625 27.125L66.875 13.125L67.25 9.125L69.25 4.375L73.125 1.87501L76.125 3.25L78.625 6.875L78.25 9.125L76.875 18.75L73.875 33.875L72 44.125H73.125L74.375 42.75L79.5 36L88.125 25.25L91.875 21L96.375 16.25L99.25 14H104.625L108.5 19.875L106.75 26L101.25 33L96.625 38.875L90 47.75L86 54.875L86.375 55.375H87.25L102.125 52.125L110.25 50.75L119.75 49.125L124.125 51.125L124.625 53.125L122.875 57.375L112.625 59.875L100.625 62.25L82.75 66.5L82.5 66.625L82.75 67L90.75 67.75L94.25 68H102.75L118.5 69.125L122.625 71.875L125 75.125L124.625 77.75L118.25 80.875L109.75 78.875L89.75 74.125L83 72.5H82V73L87.75 78.625L98.125 88L111.25 100.125L111.875 103.125L110.25 105.625L108.5 105.375L97 96.625L92.5 92.75L82.5 84.375H81.875V85.25L84.125 88.625L96.375 107L97 112.625L96.125 114.375L92.875 115.5L89.5 114.875L82.25 104.875L74.875 93.5L68.875 83.375L68.25 83.875L64.625 121.625L63 123.5L59.25 125L56.125 122.625L54.375 118.75Z"
+                      /></svg
+                    >Claude</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://www.faved.com/docs/mcp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Connect any MCP agent to Faved"
+                    class="-my-1 flex items-center gap-1.5 py-1 underline-offset-4 hover:text-black hover:underline sm:gap-2"
+                    ><svg
+                      viewBox="8.5 15.25 176 176"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      class="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]"
+                    >
+                      <g
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="12"
+                        stroke-linecap="round"
+                      >
+                        <path
+                          d="M25 97.8528L92.8823 29.9706C102.255 20.598 117.451 20.598 126.823 29.9706V29.9706C136.196 39.3431 136.196 54.5391 126.823 63.9117L75.5581 115.177"
+                        />
+                        <path
+                          d="M76.2653 114.47L126.823 63.9117C136.196 54.5391 151.392 54.5391 160.765 63.9117L161.118 64.2652C170.491 73.6378 170.491 88.8338 161.118 98.2063L99.7248 159.6C96.6006 162.724 96.6006 167.789 99.7248 170.913L112.331 183.52"
+                        />
+                        <path
+                          d="M109.853 46.9411L59.6482 97.1457C50.2757 106.518 50.2757 121.714 59.6482 131.087V131.087C69.0208 140.459 84.2168 140.459 93.5894 131.087L143.794 80.8822"
+                        />
+                      </g></svg
+                    >Any MCP agent</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div
+              class="h-px w-full bg-gray-100 lg:h-5 lg:w-px lg:bg-gray-200"
+            ></div>
+            <div class="flex items-center gap-x-5">
+              <p class="font-medium text-gray-500">Go live on</p>
+              <ul class="flex items-center gap-x-5">
+                <li class="flex items-center gap-2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="h-[18px] w-[18px] shrink-0"
+                  >
+                    <path
+                      d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                    /></svg
+                  ><span class="sr-only xl:not-sr-only">YouTube</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="h-[18px] w-[18px] shrink-0"
+                  >
+                    <path
+                      d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+                    /></svg
+                  ><span class="sr-only xl:not-sr-only">TikTok</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="h-[18px] w-[18px] shrink-0"
+                  >
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+                    /></svg
+                  ><span class="sr-only xl:not-sr-only">Instagram</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="h-[18px] w-[18px] shrink-0"
+                  >
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    /></svg
+                  ><span class="sr-only xl:not-sr-only">LinkedIn</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    class="h-[18px] w-[18px] shrink-0"
+                  >
+                    <path
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                    /></svg
+                  ><span class="sr-only">X</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- The film: what one person can do with Faved. Its opening frame shows
+             until it has loaded, and the wide one is never taller than the
+             window below the header -->
+        <section
+          class="below-fold px-6 pb-4 pt-4 md:pb-8 md:pt-10"
+          style="
+            --h: calc(min(100vw - 48px, 28rem) * 1.25);
+            --h-md: min((100vw - 48px) * 0.5625, 40.5rem, 100vh - 6rem);
+          "
+        >
+          <video
+            class="film mx-auto w-full max-w-md bg-cover md:hidden"
+            style="
+              background-image: url(https://www.faved.com/images/landing/filmTall.webp);
+            "
+            aria-label="With Faved, one person books 1,000s of influencers from a network of 40,000+, and their posts go live in days"
+            width="1296"
+            height="1620"
+            preload="none"
+            muted
+            loop
+            playsinline
+          >
+            <source
+              src="https://www.faved.com/videos/filmTall.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <video
+            class="film mx-auto hidden w-full bg-cover md:block"
+            style="
+              max-width: min(72rem, (100vh - 6rem) * 16 / 9);
+              background-image: url(https://www.faved.com/images/landing/filmWide.webp);
+            "
+            aria-label="With Faved, one person books 1,000s of influencers from a network of 40,000+, and their posts go live in days"
+            width="2304"
+            height="1296"
+            preload="none"
+            muted
+            loop
+            playsinline
+          >
+            <source
+              src="https://www.faved.com/videos/filmWideAv1.mp4"
+              type="video/mp4; codecs=av01.0.12M.08"
+            />
+            <source
+              src="https://www.faved.com/videos/filmWide.mp4"
+              type="video/mp4"
+            />
+          </video>
         </section>
 
         <!-- 1st Shared USP Section: Full Campaign Management -->
@@ -3453,7 +3683,7 @@
                 <a href="https://www.faved.com/terms" class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors">Terms Of Service</a>
                 <a href="https://www.faved.com/privacy" class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors">Privacy Policy</a>
                 <a href="https://www.faved.com/data-sources" class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors">Data Sources</a>
-                <a href="https://www.faved.com/blog" class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors">Case Studies &amp; Blog</a>
+                <a href="https://www.faved.com/case-studies-and-blog" class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors">Case Studies &amp; Blog</a>
                 <a href="https://www.faved.com/referrals" class="text-gray-400 text-sm font-medium no-underline block hover:text-white transition-colors">Referrals</a>
               </div>
             </div>
@@ -4388,6 +4618,30 @@
         } else {
           init();
         }
+      })();
+    </script>
+
+    <!-- Film Playback (film.js inline) -->
+    <script>
+      (function () {
+        const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const addControls = (film) => {
+          film.poster = film.style.backgroundImage.slice(5, -2);
+          film.controls = true;
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(({ target, intersectionRatio }) => {
+              if (intersectionRatio < 0.5) return target.pause();
+              if (lessMotion.matches) return addControls(target);
+              target.play().catch((error) => {
+                if (error.name === "NotAllowedError") addControls(target);
+              });
+            });
+          },
+          { threshold: 0.5 },
+        );
+        document.querySelectorAll(".film").forEach((film) => observer.observe(film));
       })();
     </script>
   </body>

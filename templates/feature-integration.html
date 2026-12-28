@@ -80,8 +80,8 @@
               caveat: ["Caveat", "cursive"],
             },
             animation: {
-              "marquee-left": "marquee-left 32s linear infinite",
-              "marquee-right": "marquee-right 32s linear infinite",
+              "marquee-left": "marquee-left 76s linear infinite",
+              "marquee-right": "marquee-right 76s linear infinite",
             },
             keyframes: {
               "marquee-left": {
@@ -335,10 +335,13 @@
         }
       }
 
-      /* Brand sliders: faster 32s scroll and colour reveal on hover */
+      /* Brand sliders: logos reveal their true colour on hover (the rows use
+         Tailwind's animate-marquee-left/right keyframes). Each row holds its logos
+         twice and ends in one more gap, so half of it is exactly one set and it
+         loops without a jump. */
       .animate-marquee-left,
       .animate-marquee-right {
-        animation-duration: 32s;
+        animation-duration: 76s; /* about 40px a second */
       }
       .animate-marquee-left img:hover,
       .animate-marquee-right img:hover {
@@ -628,6 +631,21 @@
       .cm-progress i {
         width: 0;
         background-image: linear-gradient(90deg, #fcb150, #ffe57b);
+      }
+      /* Reserve a stable height for the spotlight quote so the section doesn't
+         bounce when switching brands. */
+      #testimonial-quote-wrapper {
+        min-height: 14rem;
+      }
+      @media (min-width: 768px) {
+        #testimonial-quote-wrapper {
+          min-height: 10.5rem;
+        }
+      }
+      @media (max-width: 767px) {
+        #testimonial-quote.line-clamp-5 {
+          -webkit-line-clamp: 7;
+        }
       }
       .cm-term {
         text-decoration-color: rgba(252, 177, 80, 0.45);
@@ -1445,12 +1463,12 @@
                             class="flex flex-shrink-0 items-center gap-7 lg:gap-9"
                             aria-hidden="true"
                           >
-                            <img src="https://www.faved.com/images/landing/ag1.webp" width="171" height="96" alt="" loading="lazy" class="h-9 w-auto object-contain opacity-60 grayscale" />
-                            <img src="https://www.faved.com/images/landing/expressvpn.webp" width="291" height="56" alt="" loading="lazy" class="h-5 w-auto object-contain opacity-60 grayscale" />
-                            <img src="https://www.faved.com/images/landing/HelloFresh_Logo_2020.webp" width="197" height="64" alt="" loading="lazy" class="h-8 w-auto object-contain opacity-60 grayscale" />
+                            <img src="https://www.faved.com/images/logos/shopify.svg" width="612" height="192" alt="" loading="lazy" class="h-7 w-auto object-contain opacity-60 grayscale" />
+                            <img src="https://www.faved.com/images/logos/superhuman.svg" width="1000" height="144" alt="" loading="lazy" class="h-4 w-auto object-contain opacity-60 grayscale" />
+                            <img src="https://www.faved.com/images/logos/wix.svg" width="311" height="121" alt="" loading="lazy" class="h-6 w-auto object-contain opacity-60 grayscale" />
+                            <img src="https://www.faved.com/images/logos/notion.svg" width="652" height="652" alt="" loading="lazy" class="h-7 w-20 object-cover opacity-60 hidden lg:block" />
                             <img src="https://www.faved.com/images/landing/opera.webp" width="180" height="66" alt="" loading="lazy" class="h-7 w-auto object-contain opacity-60 grayscale hidden lg:block" />
-                            <img src="https://www.faved.com/images/landing/gamma.webp" width="269" height="64" alt="" loading="lazy" class="h-6 w-auto object-contain opacity-60 grayscale hidden lg:block" />
-                            <img src="https://www.faved.com/images/landing/morningbrew.webp" width="256" height="64" alt="" loading="lazy" class="h-6 w-auto object-contain opacity-60 grayscale hidden xl:block" />
+                            <img src="https://www.faved.com/images/landing/ag1.webp" width="171" height="96" alt="" loading="lazy" class="h-9 w-auto object-contain opacity-60 grayscale hidden xl:block" />
                           </div>
                         </div>
                       </div>
@@ -1464,8 +1482,8 @@
             <div class="hidden md:flex items-center justify-end gap-3">
               <a
                 href="https://www.faved.com/creators"
-                class="hidden lg:block text-black text-base leading-tight font-bold pr-2 transition-opacity duration-200 hover:text-gray-500 hover:underline"
-                >I'm A Creator</a
+                class="hidden lg:block whitespace-nowrap text-black text-base leading-tight font-bold pr-2 transition-opacity duration-200 hover:text-gray-500 hover:underline"
+                >Creators &amp; Agencies</a
               >
               <a
                 href="https://www.faved.com/app/all/discover?mode=brands"
@@ -1620,7 +1638,7 @@
             <a
               href="https://www.faved.com/creators"
               class="mt-4 block text-center text-base font-bold text-black hover:text-gray-500 hover:underline"
-              >I'm A Creator</a
+              >Creators &amp; Agencies</a
             >
           </div>
         </div>
@@ -2090,79 +2108,85 @@
 
             <!-- Row 1 - scrolls left -->
             <div class="flex overflow-hidden">
-              <div class="flex items-center space-x-20 animate-marquee-left h-16">
-                <img src="https://www.faved.com/images/landing/glassesusa.webp" width="112" height="112" alt="GlassesUSA Logo" class="h-14 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/ag1.webp" width="171" height="96" alt="AG1 Logo" class="h-12 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/expressvpn.webp" width="291" height="56" alt="ExpressVPN Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/logos/notion.svg" width="652" height="652" alt="Notion Logo" class="h-24 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/gamma.webp" width="269" height="64" alt="Gamma Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/fashionnova.png" width="327" height="40" alt="Fashion Nova Logo" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/morningbrew.webp" width="256" height="64" alt="Morning Brew Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+              <div class="flex shrink-0 items-center gap-20 pr-20 animate-marquee-left h-16">
                 <img src="https://www.faved.com/images/landing/fishingclash.webp" width="154" height="96" alt="Fishing Clash Logo" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/logos/wildgrain.svg" width="336" height="164" alt="Wildgrain Logo" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/temu.svg" width="415" height="100" alt="Temu Logo" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/superhuman.svg" width="1000" height="144" alt="Superhuman Logo" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/wix.svg" width="311" height="121" alt="Wix Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/squarespace.svg" width="173" height="18" alt="Squarespace Logo" class="h-4 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/semrush.svg" width="300" height="72" alt="Semrush Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/shopify.svg" width="612" height="192" alt="Shopify Logo" class="h-9 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/fashionnova.png" width="327" height="40" alt="Fashion Nova Logo" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/expressvpn.webp" width="291" height="56" alt="Express Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/gamma.webp" width="269" height="64" alt="Gamma Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/fiverr.svg" width="24" height="24" alt="Fiverr Logo" class="h-14 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/ag1.webp" width="171" height="96" alt="AG1 Logo" class="h-12 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/morganmorgan.svg" width="152" height="24" alt="Morgan &amp; Morgan Logo" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/typology.webp" width="240" height="240" alt="Typology Logo" class="h-24 w-auto object-contain grayscale contrast-200 opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/doola.webp" width="174" height="56" alt="doola Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/pitches/simify.svg" width="207" height="66" alt="Simify Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/milanote.webp" width="288" height="74" alt="Milanote Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/ekster.webp" width="240" height="48" alt="Ekster Logo" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/logos/fiverr.svg" width="24" height="24" alt="Fiverr Logo" class="h-14 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/masterworks.webp" width="376" height="64" alt="Masterworks Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <!-- Seamless duplicate -->
-                <img src="https://www.faved.com/images/landing/glassesusa.webp" width="112" height="112" alt="" class="h-14 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/ag1.webp" width="171" height="96" alt="" class="h-12 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/expressvpn.webp" width="291" height="56" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/logos/notion.svg" width="652" height="652" alt="" class="h-24 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/gamma.webp" width="269" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/fashionnova.png" width="327" height="40" alt="" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/morningbrew.webp" width="256" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/fishingclash.webp" width="154" height="96" alt="" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/logos/wildgrain.svg" width="336" height="164" alt="" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/typology.webp" width="240" height="240" alt="" class="h-12 w-auto object-contain grayscale contrast-200 opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/doola.webp" width="174" height="56" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/temu.svg" width="415" height="100" alt="" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/superhuman.svg" width="1000" height="144" alt="" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/wix.svg" width="311" height="121" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/squarespace.svg" width="173" height="18" alt="" class="h-4 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/semrush.svg" width="300" height="72" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/shopify.svg" width="612" height="192" alt="" class="h-9 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/fashionnova.png" width="327" height="40" alt="" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/expressvpn.webp" width="291" height="56" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/gamma.webp" width="269" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/fiverr.svg" width="24" height="24" alt="" class="h-14 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/ag1.webp" width="171" height="96" alt="" class="h-12 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/morganmorgan.svg" width="152" height="24" alt="" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/typology.webp" width="240" height="240" alt="" class="h-24 w-auto object-contain grayscale contrast-200 opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/pitches/simify.svg" width="207" height="66" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/milanote.webp" width="288" height="74" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/ekster.webp" width="240" height="48" alt="" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/logos/fiverr.svg" width="24" height="24" alt="" class="h-14 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/masterworks.webp" width="376" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
               </div>
             </div>
 
             <!-- Row 2 - scrolls right -->
             <div class="flex overflow-hidden">
-              <div class="flex items-center space-x-20 animate-marquee-right h-16">
-                <img src="https://www.faved.com/images/landing/shortform.webp" width="346" height="64" alt="Shortform Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/flexispot.webp" width="249" height="48" alt="FlexiSpot Logo" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/logos/nordvpn.svg" width="894" height="194" alt="NordVPN Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/paperlike.webp" width="249" height="64" alt="Paperlike Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/magicspoon.webp" width="170" height="80" alt="Magic Spoon Logo" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/HelloFresh_Logo_2020.webp" width="197" height="64" alt="HelloFresh Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/liquidiv.webp" width="240" height="125" alt="Liquid I.V. Logo" class="h-12 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/dermatica.webp" width="160" height="160" alt="Dermatica Logo" class="h-20 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/lingopie.webp" width="112" height="112" alt="LingoPie Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+              <div class="flex shrink-0 items-center gap-20 pr-20 animate-marquee-right h-16">
+                <img src="https://www.faved.com/images/logos/shein.svg" width="106" height="22" alt="Shein Logo" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/notion.svg" width="652" height="652" alt="Notion Logo" class="h-24 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/recraft.webp" width="165" height="56" alt="Recraft Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/opera.webp" width="180" height="66" alt="Opera Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/lumaai.webp" width="288" height="62" alt="Luma Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/HelloFresh_Logo_2020.webp" width="197" height="64" alt="Hellofresh Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/nordvpn.svg" width="894" height="194" alt="Nord Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/liquidiv.webp" width="240" height="125" alt="Liquid IV Logo" class="h-12 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/magicspoon.webp" width="170" height="80" alt="magicspoon Logo" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/flexispot.webp" width="249" height="48" alt="flexispot Logo" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/paperlike.webp" width="249" height="64" alt="paperlike Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/dermatica.webp" width="160" height="160" alt="dermatica Logo" class="h-20 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/lingopie.webp" width="112" height="112" alt="LingoPie Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/rows.webp" width="202" height="112" alt="Rows Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/hostinger.svg" width="147" height="30" alt="Hostinger Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/craftsy.webp" width="157" height="64" alt="Craftsy Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/hensonshaving.webp" width="64" height="64" alt="Henson Shaving Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/lumaai.webp" width="288" height="62" alt="Luma Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/recraft.webp" width="165" height="56" alt="Recraft Logo" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/bloom.webp" width="221" height="80" alt="Bloom Logo" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/groundnews.webp" width="113" height="64" alt="Ground News Logo" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <!-- Seamless duplicate -->
-                <img src="https://www.faved.com/images/landing/shortform.webp" width="346" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/flexispot.webp" width="249" height="48" alt="" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/logos/nordvpn.svg" width="894" height="194" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/paperlike.webp" width="249" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/magicspoon.webp" width="170" height="80" alt="" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/shein.svg" width="106" height="22" alt="" class="h-5 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/notion.svg" width="652" height="652" alt="" class="h-24 w-auto object-contain opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/recraft.webp" width="165" height="56" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/opera.webp" width="180" height="66" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/lumaai.webp" width="288" height="62" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/HelloFresh_Logo_2020.webp" width="197" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/nordvpn.svg" width="894" height="194" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/liquidiv.webp" width="240" height="125" alt="" class="h-12 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/magicspoon.webp" width="170" height="80" alt="" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/flexispot.webp" width="249" height="48" alt="" class="h-6 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/landing/paperlike.webp" width="249" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/dermatica.webp" width="160" height="160" alt="" class="h-20 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/lingopie.webp" width="112" height="112" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/opera.webp" width="180" height="66" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/rows.webp" width="202" height="112" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
+                <img src="https://www.faved.com/images/logos/hostinger.svg" width="147" height="30" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/craftsy.webp" width="157" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/hensonshaving.webp" width="64" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/lumaai.webp" width="288" height="62" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
-                <img src="https://www.faved.com/images/landing/recraft.webp" width="165" height="56" alt="" class="h-7 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/bloom.webp" width="221" height="80" alt="" class="h-10 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
                 <img src="https://www.faved.com/images/landing/groundnews.webp" width="113" height="64" alt="" class="h-8 w-auto object-contain grayscale opacity-60 hover:opacity-100 transition-opacity" loading="lazy" />
               </div>
@@ -2867,9 +2891,9 @@
                   </h2>
                   <div id="testimonial-quote-wrapper">
                     <p id="testimonial-quote" class="text-lg font-medium text-gray-600 transition-all duration-300">
-                      <span class="md:hidden font-semibold text-gray-900">Fishing Clash - </span>I'm glad we started working with Faved! Their platform connects us with thousands of high-quality creators from different genres, and we've been able to cut our costs by an average of
+                      <span class="md:hidden font-semibold text-gray-900">Fishing Clash Testimonial - </span>“I'm glad we started working with Faved! Their platform connects us with thousands of high-quality creators from different genres, and we've been able to cut our costs by an average of
                       <mark class="bg-transparent font-semibold text-gray-900 underline decoration-gold-200 decoration-2 underline-offset-4">15% per deal, saving us thousands of US dollars</mark>
-                      overall.
+                      overall.”
                     </p>
                     <span id="testimonial-read-more" class="text-gold-200 text-sm font-medium mt-2 inline-block hidden">Read more</span>
                   </div>
@@ -2906,9 +2930,9 @@
                   data-no-clamp
                 >
                   <div class="flex-1">
-                    <p class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3">Fishing Clash</p>
+                    <p class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3">Fishing Clash Testimonial</p>
                     <p class="testimonial-text text-lg font-medium text-gray-600 line-clamp-2">
-                      I'm glad we started working with Faved! Their platform connects us with thousands of high-quality creators from different genres, and we've been able to cut our costs by an average of 15% per deal, saving us thousands of US dollars overall.
+                      “I'm glad we started working with Faved! Their platform connects us with thousands of high-quality creators from different genres, and we've been able to cut our costs by an average of 15% per deal, saving us thousands of US dollars overall.”
                     </p>
                   </div>
                   <img width="154" height="96" src="https://www.faved.com/images/landing/fishingclash.webp" alt="Fishing Clash" class="h-12 w-auto max-w-[140px] object-contain flex-shrink-0 order-first sm:order-last transition-all duration-300" loading="lazy" />
@@ -2922,9 +2946,9 @@
                   data-highlight-nowrap="true"
                 >
                   <div class="flex-1">
-                    <p class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3">Wildgrain</p>
+                    <p class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3">Wildgrain Testimonial</p>
                     <p class="testimonial-text text-lg font-medium text-gray-600 line-clamp-2">
-                      For small teams, Faved streamlines the tedious process of finding the right creators that fit our requirements. Their <span class="whitespace-nowrap">all-in-one platform</span> is very easy to use and the available filters, such as audience demos, previous partnerships and performance metrics, allows us to prospect to creators with ease.
+                      “For small teams, Faved streamlines the tedious process of finding the right creators that fit our requirements. Their <span class="whitespace-nowrap">all-in-one platform</span> is very easy to use and the available filters, such as audience demos, previous partnerships and performance metrics, allows us to prospect to creators with ease.”
                     </p>
                   </div>
                   <img width="336" height="164" src="https://www.faved.com/images/logos/wildgrain.svg" alt="Wildgrain" class="h-12 w-auto max-w-[140px] object-contain flex-shrink-0 order-first sm:order-last transition-all duration-300 grayscale" loading="lazy" />
@@ -2937,9 +2961,9 @@
                   data-highlight="bring more subscribers"
                 >
                   <div class="flex-1">
-                    <p class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3">LingoPie</p>
+                    <p class="text-sm font-bold text-gold-200 uppercase tracking-wider mb-3">LingoPie Testimonial</p>
                     <p class="testimonial-text text-lg font-medium text-gray-600 line-clamp-2">
-                      Working with Faved has greatly improved our experience of working with the content creator market. The platform helps us find excellent content creators who have helped bring more subscribers to the platform and it has also become much easier to manage campaigns within the platform. It's definitely a game changer! Not to mention that the team is excellent and very easy to collaborate with. I really recommend Faved to any company looking to get into or improve performance through content creators.
+                      “Working with Faved has greatly improved our experience of working with the content creator market. The platform helps us find excellent content creators who have helped bring more subscribers to the platform and it has also become much easier to manage campaigns within the platform. It's definitely a game changer! Not to mention that the team is excellent and very easy to collaborate with. I really recommend Faved to any company looking to get into or improve performance through content creators.”
                     </p>
                   </div>
                   <img width="112" height="112" src="https://www.faved.com/images/landing/lingopie.webp" alt="LingoPie" class="h-14 w-auto max-w-[140px] object-contain flex-shrink-0 order-first sm:order-last transition-all duration-300 grayscale" loading="lazy" />
@@ -3545,12 +3569,20 @@
           return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
-        function buildQuoteHtml(item) {
-          const text = item.querySelector(".testimonial-text").textContent.replace(/\s+/g, " ").trim();
+        // Each quote without its marks, read before any of them is cut to fit
+        const texts = Array.from(items, (item) =>
+          item.querySelector(".testimonial-text"),
+        );
+        const quotes = texts.map((text) =>
+          text.textContent.replace(/\s+/g, " ").trim().replace(/^“|”$/g, ""),
+        );
+        const inQuotes = (text) => "“" + text + "”";
+
+        function buildQuoteHtml(item, text) {
           const logo = item.querySelector("img");
           const brand = logo ? logo.alt.trim() : "";
           const brandPrefix = brand
-            ? '<span class="md:hidden font-semibold text-gray-900">' + escapeHtml(brand) + " - </span>"
+            ? '<span class="md:hidden font-semibold text-gray-900">' + escapeHtml(brand) + " Testimonial - </span>"
             : "";
           const phrase = item.dataset.highlight;
           const idx = phrase ? text.indexOf(phrase) : -1;
@@ -3566,46 +3598,97 @@
           );
         }
 
-        function checkQuoteTruncation() {
-          const wasExpanded = !quote.classList.contains("line-clamp-5");
-          quote.classList.remove("line-clamp-5");
-          const fullHeight = quote.scrollHeight;
-          quote.classList.add("line-clamp-5");
-          const clampedHeight = quote.clientHeight;
-          if (wasExpanded) quote.classList.remove("line-clamp-5");
-          const isTruncatable = fullHeight > clampedHeight + 5;
-          readMoreBtn.classList.toggle("hidden", !isTruncatable);
-          quoteWrapper.classList.toggle("cursor-pointer", isTruncatable);
+        // Fill a clamped paragraph with a quote. One that runs over is cut at a
+        // word, so its closing mark still shows. Returns whether it was cut.
+        function fitQuote(paragraph, clamp, text, toHtml) {
+          const words = text.split(" ");
+          const heightWith = (count) => {
+            const part = words.slice(0, count).join(" ");
+            const cut = count < words.length;
+            paragraph.innerHTML = toHtml(
+              inQuotes(cut ? part.replace(/[.,]$/, "") + "…" : part),
+            );
+            return paragraph.clientHeight;
+          };
+          paragraph.classList.add(clamp);
+          const limit = heightWith(words.length) + 5;
+          paragraph.classList.remove(clamp);
+          let fits = words.length;
+          if (heightWith(fits) > limit) {
+            let over = fits;
+            fits = 1;
+            while (over - fits > 1) {
+              const middle = (fits + over) >> 1;
+              if (heightWith(middle) > limit) over = middle;
+              else fits = middle;
+            }
+            heightWith(fits);
+          }
+          paragraph.classList.add(clamp);
+          return fits < words.length;
         }
 
-        function applyClamp(item) {
+        function showQuote() {
+          const item = items[currentItem];
+          const toHtml = (text) => buildQuoteHtml(item, text);
+          let cut = false;
           if (item.hasAttribute("data-no-clamp")) {
             quote.classList.remove("line-clamp-5");
-            readMoreBtn.classList.add("hidden");
-            quoteWrapper.classList.remove("cursor-pointer");
+            quote.innerHTML = toHtml(inQuotes(quotes[currentItem]));
           } else {
-            quote.classList.add("line-clamp-5");
-            readMoreBtn.textContent = "Read more";
-            checkQuoteTruncation();
+            cut = fitQuote(quote, "line-clamp-5", quotes[currentItem], toHtml);
           }
+          readMoreBtn.textContent = "Read more";
+          readMoreBtn.classList.toggle("hidden", !cut);
+          quoteWrapper.classList.toggle("cursor-pointer", cut);
         }
 
         function renderItem(index) {
           headline.textContent = items[index].dataset.stat;
-          quote.innerHTML = buildQuoteHtml(items[index]);
-          applyClamp(items[index]);
+          showQuote();
         }
 
         quoteWrapper.addEventListener("click", () => {
           if (readMoreBtn.classList.contains("hidden")) return;
-          const isExpanded = !quote.classList.contains("line-clamp-5");
-          quote.classList.toggle("line-clamp-5", isExpanded);
-          readMoreBtn.textContent = isExpanded ? "Read more" : "Read less";
+          if (quote.classList.contains("line-clamp-5")) {
+            quote.classList.remove("line-clamp-5");
+            quote.innerHTML = buildQuoteHtml(
+              items[currentItem],
+              inQuotes(quotes[currentItem]),
+            );
+            readMoreBtn.textContent = "Read less";
+          } else {
+            showQuote();
+          }
         });
 
+        // Phones fire this when the address bar hides, so wait for a new width
+        let width = window.innerWidth;
         window.addEventListener("resize", () => {
-          if (!items[currentItem].hasAttribute("data-no-clamp")) checkQuoteTruncation();
+          if (window.innerWidth === width) return;
+          width = window.innerWidth;
+          if (quote.classList.contains("line-clamp-5")) showQuote();
         });
+
+        // Fit the right-hand quotes once they are laid out, and again when their
+        // width changes. Screen readers still get each one whole.
+        const listFitter = new ResizeObserver((entries) => {
+          entries.forEach(({ target }) => {
+            const whole = quotes[texts.indexOf(target)];
+            fitQuote(
+              target,
+              "line-clamp-2",
+              whole,
+              (text) =>
+                '<span aria-hidden="true">' +
+                escapeHtml(text) +
+                '</span><span class="sr-only">' +
+                escapeHtml(inQuotes(whole)) +
+                "</span>",
+            );
+          });
+        });
+        texts.forEach((text) => listFitter.observe(text));
 
         function setActive(index) {
           if (index === currentItem) return;

@@ -17,7 +17,6 @@ import {
   Plus,
   Brain,
   Undo2,
-  Lock,
   AtSign,
   RotateCcw,
   AlertCircle,
@@ -1686,19 +1685,6 @@ export default function Chat({ onCodeUpdate, currentCode }: ChatProps) {
               <RotateCcw className="w-3 md:w-4 h-3 md:h-4 text-white" />
             </button>
           )}
-
-          {/* Lock Site Button */}
-          <button
-            onClick={async () => {
-              await fetch('/api/auth/logout', { method: 'POST' });
-              window.location.assign('/login');
-            }}
-            className="p-1.5 bg-white/20 hover:bg-white/30 rounded-lg transition-all group backdrop-blur-sm"
-            title="Lock site"
-            aria-label="Lock site"
-          >
-            <Lock className="w-3 md:w-4 h-3 md:h-4 text-white" />
-          </button>
         </div>
       </div>
 
